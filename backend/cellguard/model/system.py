@@ -1,6 +1,7 @@
 """Turn published figures and attacker assumptions into Ax = b, lower <= x <= upper."""
 
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Literal
 
 from cellguard.domain.config import Config
@@ -32,6 +33,7 @@ def hidden_cells(table: Table, config: Config) -> tuple[Cell, ...]:
     return tuple(sorted(unknown | config.primary | config.complementary))
 
 
+@lru_cache(maxsize=4)
 def build_system(table: Table, config: Config) -> System:
     cells = hidden_cells(table, config)
     position = {cell: i for i, cell in enumerate(cells)}

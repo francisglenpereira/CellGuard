@@ -8,12 +8,14 @@ so x_i is at most y.b + sum_j max(r_j * l_j, r_j * u_j) with r = e_i - A'y (min 
 import math
 from collections.abc import Mapping
 from fractions import Fraction
+from functools import lru_cache
 
 from cellguard.domain.config import Config
 from cellguard.domain.proof import Certificate, LineKey
 from cellguard.domain.table import Cell, Table
 
 
+@lru_cache(maxsize=4)  # inputs are immutable; callers never modify the result
 def _equations(table: Table, config: Config) -> tuple[
         dict[LineKey, tuple[int, list[Cell]]], dict[Cell, tuple[int, int]]]:
     """Rebuild b and the rows of A, and the bounds, from the published figures."""
@@ -46,6 +48,10 @@ def _equations(table: Table, config: Config) -> tuple[
                     high = min(high, config.threshold)
             bounds[(r, c)] = (low, high)
     return equations, bounds
+
+
+def hidden_bounds(table: Table, config: Config) -> dict[Cell, tuple[int, int]]:
+    return _equations(table, config)[1]
 
 
 def certified_bound(table: Table, config: Config, cell: Cell, sense: str,

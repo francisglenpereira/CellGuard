@@ -331,3 +331,36 @@
 **Commit:** `d558353d7a0b17156864c425ef657d07e12a7f5b`
 
 **Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
+
+## F9 — Exports (2026-12-11)
+
+**Objective:** Let the user take results away and re-check them offline.
+
+**Design decisions**
+- All exports start from the published view, which removes hidden values
+- Identical example tables are stored once
+- Equation building cached (immutable inputs) because verification calls it per cell
+
+**Mathematics:** none
+
+**Files created** (5): `backend/cellguard/io/exports.py`, `backend/cellguard/io/serial.py`, `backend/cellguard/verify/bundle.py`, `backend/tests/unit/test_exports.py`, `docs/features/F09_EXPORTS.md`
+
+**Files modified** (2): `ackend/cellguard/model/system.py`, `backend/cellguard/verify/checker.py`
+
+**Unit tests added:** tests/unit/test_exports.py: no hidden values, formula escaping, HTML escaping, bundle round-trip, eight rejected bundles
+
+**Integration tests added:** none
+
+**Verification**
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 26 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 117 passed in 7.40s |
+
+**Issues and fixes**
+- none
+
+**Remaining limitations**
+- No XLSX or PDF output; the HTML report prints to PDF from the browser
