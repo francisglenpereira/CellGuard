@@ -505,3 +505,15 @@ Verification: 134 backend tests, 24 frontend tests, 3 browser tests passed.
 **Commit:** `d0e9d8e6408a158569b534ec3fd5e28ee11a043a`
 
 **Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
+
+## Handover, 2026-12-11
+
+- **Last completed feature:** F12 (container, deployment config, documentation). F0–F12 are done.
+- **Current feature:** none.
+- **Last verified suite:** 134 backend, 24 frontend and 3 browser tests locally; GitHub Actions run
+  on commit `51a0a51` passed backend (Ubuntu, Windows), frontend, browser and docker jobs.
+- **Current commit:** the one adding this entry, on top of `51a0a51`.
+- **Unfinished:** public demo not deployed (needs a Render account); no project licence chosen; not
+  tested with screen readers, Firefox or Safari.
+- **Exact next action:** create a Render account, deploy from `render.yaml`, run
+  `bash scripts/smoke.sh https://your-address`, then add the address to the README.
