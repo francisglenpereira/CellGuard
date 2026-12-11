@@ -364,3 +364,7 @@
 
 **Remaining limitations**
 - No XLSX or PDF output; the HTML report prints to PDF from the browser
+
+**Commit:** `b752b9307400f9bc72d96003c4436d94b20001ca`
+
+**Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
