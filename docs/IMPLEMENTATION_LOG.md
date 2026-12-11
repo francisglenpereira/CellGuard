@@ -148,3 +148,36 @@
 **Commit:** `190a6d8cc6fa2738c29631968a522f836aaa5e46`
 
 **Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
+
+## F4 — Exact checker (2026-12-11)
+
+**Objective:** Verify bounds and example tables without trusting the solver.
+
+**Design decisions**
+- Duplicates the equation building on purpose so a model bug cannot certify itself
+- A certificate claim must equal the bound its multipliers prove
+- Import rule enforced by an AST test
+
+**Mathematics:** General certificate x_i <= y.b + sum max(r_j l_j, r_j u_j), r = e_i - A'y; lower bound uses min
+
+**Files created** (5): `backend/cellguard/domain/proof.py`, `backend/cellguard/verify/__init__.py`, `backend/cellguard/verify/checker.py`, `backend/tests/unit/test_checker.py`, `docs/features/F04_EXACT_CHECKER.md`
+
+**Files modified** (0): none
+
+**Unit tests added:** tests/unit/test_checker.py: hand certificates, six tampered certificates, witness rejections, import rule (watched failing on missing module)
+
+**Integration tests added:** none
+
+**Verification**
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 13 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 76 passed in 2.36s |
+
+**Issues and fixes**
+- none
+
+**Remaining limitations**
+- none
