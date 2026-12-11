@@ -65,3 +65,11 @@ Recorded by running the commands; newest last.
 | `python -m ruff check .` (backend) | 0 | All checks passed! |
 | `python -m mypy` (backend) | 0 | Success: no issues found in 21 source files |
 | `python -m pytest -p no:cacheprovider` (backend) | 0 | 102 passed in 6.29s |
+
+## After F8 (2026-12-11)
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 23 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 111 passed in 8.26s |

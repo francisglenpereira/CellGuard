@@ -34,7 +34,9 @@ def test_hidden_true_values_never_influence_the_model() -> None:
     """The attacker sees only published figures."""
     full = table_from([list(r) for r in REFERENCE_TRUE])
     config = Config(complementary=frozenset(REFERENCE_HIDDEN))
-    assert build_system(full, config) == build_system(reference(), Config())
+    seen_by_publisher = build_system(full, config)
+    seen_by_attacker = build_system(reference(), Config())
+    assert replace(seen_by_publisher, sensitive=seen_by_attacker.sensitive) == seen_by_attacker
 
 
 def test_without_marked_primaries_every_hidden_cell_is_sensitive() -> None:

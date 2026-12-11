@@ -294,3 +294,36 @@
 **Commit:** `a680ea31ce76ab25203b066e0367da4c108b37e6`
 
 **Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
+
+## F8 — Repair engine (2026-12-11)
+
+**Objective:** Widen exposed intervals by hiding more cells, with verified results.
+
+**Design decisions**
+- Successive cheapest augmenting loops from the best witness, then pruning
+- Unprotectable check first
+- Sensitive set excludes added complementary cells (change to F3 behaviour, with its test updated)
+
+**Mathematics:** A cell widens iff a residual loop exists; hiding more cells never narrows an interval
+
+**Files created** (4): `backend/cellguard/repair/__init__.py`, `backend/cellguard/repair/search.py`, `backend/tests/unit/test_repair.py`, `docs/features/F08_REPAIR.md`
+
+**Files modified** (3): `ackend/cellguard/model/system.py`, `backend/cellguard/solve/bounds.py`, `backend/tests/unit/test_model.py`
+
+**Unit tests added:** tests/unit/test_repair.py: golden repair, rejection, three-cell loop, unprotectable, expired budget, 150-table property
+
+**Integration tests added:** none
+
+**Verification**
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 23 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 111 passed in 8.26s |
+
+**Issues and fixes**
+- The F3 equivalence test compared the sensitive set too; it now compares the equations and bounds, because protective cells are no longer sensitive
+
+**Remaining limitations**
+- Heuristic; no optimality

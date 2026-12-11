@@ -5,7 +5,7 @@ certificate and its witness. Otherwise the cell is reported as unverified.
 """
 
 import time
-from collections.abc import Iterator
+from collections.abc import Collection, Iterator
 from dataclasses import dataclass
 from fractions import Fraction
 
@@ -108,8 +108,8 @@ def _side(model: _Model, table: Table, config: Config, i: int, sense: Sense,
     return Side(certificate, witness)
 
 
-def solve_bounds(table: Table, config: Config,
-                 deadline: float | None = None) -> Iterator[CellBounds]:
+def solve_bounds(table: Table, config: Config, deadline: float | None = None,
+                 only: Collection[Cell] | None = None) -> Iterator[CellBounds]:
     """Yield results cell by cell. `deadline` is a time.monotonic() value."""
     system = build_system(table, config)
     if not system.cells:
@@ -120,5 +120,7 @@ def solve_bounds(table: Table, config: Config,
     if model.feasible(deadline) is False:
         raise InfeasibleError("No table of whole numbers matches these totals and assumptions.")
     for i, cell in enumerate(system.cells):
+        if only is not None and cell not in only:
+            continue
         yield CellBounds(cell, _side(model, table, config, i, "lower", deadline),
                          _side(model, table, config, i, "upper", deadline))

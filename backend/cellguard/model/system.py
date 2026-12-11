@@ -60,7 +60,8 @@ def build_system(table: Table, config: Config) -> System:
                 hi = min(hi, config.threshold)
         lower.append(lo)
         upper.append(hi)
-    sensitive = frozenset(config.primary) or frozenset(cells)
+    # without marked primaries, every hidden cell except the added protective ones matters
+    sensitive = frozenset(config.primary) or frozenset(cells) - config.complementary
     return System(cells, tuple(lines), tuple(lower), tuple(upper), sensitive)
 
 
