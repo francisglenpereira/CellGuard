@@ -10,7 +10,7 @@
 | F5 | LP bounds, witnesses and certificates | PUSHED | 0572a93e34 |
 | F6 | Classification and explanation | PUSHED | ad2b70bc38 |
 | F7 | Graph, bridges and cycles | PUSHED | a680ea31ce |
-| F8 | Repair engine | VERIFIED |  |
+| F8 | Repair engine | PUSHED | d558353d7a |
 | F9 | Exports | NOT STARTED |  |
 | F10 | REST API | NOT STARTED |  |
 | F11 | Web interface | NOT STARTED |  |
