@@ -1,0 +1,11 @@
+# Test results
+
+Recorded by running the commands; newest last.
+
+## After F0 (2026-12-11)
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 1 source file |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 8 passed in 1.62s |

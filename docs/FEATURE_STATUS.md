@@ -1,0 +1,17 @@
+# Feature status
+
+| # | Feature | Status | Commit |
+|---|---|---|---|
+| F0 | Repository setup | VERIFIED |  |
+| F1 | Table model and CSV parser | NOT STARTED |  |
+| F2 | Validation | NOT STARTED |  |
+| F3 | Constraint builder and brute-force oracle | NOT STARTED |  |
+| F4 | Exact checker | NOT STARTED |  |
+| F5 | LP bounds, witnesses and certificates | NOT STARTED |  |
+| F6 | Classification and explanation | NOT STARTED |  |
+| F7 | Graph, bridges and cycles | NOT STARTED |  |
+| F8 | Repair engine | NOT STARTED |  |
+| F9 | Exports | NOT STARTED |  |
+| F10 | REST API | NOT STARTED |  |
+| F11 | Web interface | NOT STARTED |  |
+| F12 | Docker, deployment and documentation | NOT STARTED |  |

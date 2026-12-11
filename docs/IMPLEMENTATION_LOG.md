@@ -1,0 +1,35 @@
+# Implementation log
+
+## F0 — Repository setup (2026-12-11)
+
+**Objective:** A repository in which later features can be tested and published safely.
+
+**Design decisions**
+- src layout under backend/
+- CI runs lint, mypy and pytest on Ubuntu and Windows
+- Dependencies pinned to the versions listed in the specification
+
+**Mathematics:** none
+
+**Files created** (14): `.gitattributes`, `.github/workflows/ci.yml`, `.gitignore`, `README.md`, `backend/cellguard/__init__.py`, `backend/cellguard/py.typed`, `backend/pyproject.toml`, `backend/tests/unit/test_repo_hygiene.py`, `docs/DECISIONS.md`, `docs/IMPLEMENTATION_LOG.md`, `docs/KNOWN_LIMITATIONS.md`, `docs/PROJECT_FEASIBILITY_AND_PRODUCT_SPEC.md`, `docs/TEST_RESULTS.md`, `docs/features/F00_REPOSITORY_SETUP.md`
+
+**Files modified** (0): none
+
+**Unit tests added:** 8 repository hygiene tests (tests/unit/test_repo_hygiene.py), watched failing 7 of 8 before .gitignore existed
+
+**Integration tests added:** none
+
+**Verification**
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 1 source file |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 8 passed in 1.62s |
+
+**Issues and fixes**
+- The committed copy of the specification had the owner's e-mail address removed from its text
+
+**Remaining limitations**
+- CI result on GitHub is checked after the push
+- No LICENSE file until the owner chooses one

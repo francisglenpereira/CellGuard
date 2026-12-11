@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cellguard"
+version = "0.1.0"
+description = "Proof-producing disclosure auditor for published count tables"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "highspy==1.16.1",
+  "numpy==2.5.5",
+  "fastapi==0.167.0",
+  "uvicorn==0.56.0",
+  "pydantic==2.14.4",
+  "python-multipart==0.0.34",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "pytest-cov==7.1.0",
+  "hypothesis==6.173.0",
+  "httpx==0.29.0",
+  "networkx==3.7",
+  "ruff==0.17.7",
+  "mypy==2.4.1",
+]
+
+[tool.setuptools.packages.find]
+include = ["cellguard*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+filterwarnings = ["error::pytest.PytestUnraisableExceptionWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["cellguard"]
+
+[[tool.mypy.overrides]]
+module = ["highspy.*"]
+ignore_missing_imports = true
