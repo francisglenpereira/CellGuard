@@ -517,3 +517,7 @@ Verification: 134 backend tests, 24 frontend tests, 3 browser tests passed.
   tested with screen readers, Firefox or Safari.
 - **Exact next action:** create a Render account, deploy from `render.yaml`, run
   `bash scripts/smoke.sh https://your-address`, then add the address to the README.
+
+## Licence added, 2026-12-11
+
+The owner chose MIT. This closes the "no project licence" item in the handover above.

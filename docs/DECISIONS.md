@@ -17,3 +17,4 @@ specification wins.
 | 10 | No router, state or graph library | One short flow; hand-written SVG |
 | 11 | The feasibility check clears its equation cache, and bundle verification runs in the solver process | No table stays in server memory between requests; slow input cannot stall the server |
 | 12 | Limitations live in `docs/KNOWN_LIMITATIONS.md`; no second limitations file | One place to keep current |
+| 13 | MIT licence, chosen by the owner on 2026-12-11 | Replaces entry 3 |

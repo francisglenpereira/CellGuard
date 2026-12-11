@@ -17,7 +17,3 @@
 - Not tested with screen readers, Firefox or Safari. The grid has no arrow-key navigation.
 - The hosted demo is configured but not deployed.
 - The Docker image is built and smoke-tested in CI; it has not been run on the author's machine.
-
-## Legal
-
-- No licence has been chosen yet, so the code is public but not licensed for reuse.

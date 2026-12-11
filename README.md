@@ -79,4 +79,4 @@ More in [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 [References](docs/REFERENCES.md) ·
 [Third-party licences](THIRD_PARTY_LICENSES.md)
 
-No licence has been chosen for CellGuard itself yet, so reuse is not currently granted.
+CellGuard is released under the [MIT licence](LICENSE).
