@@ -16,3 +16,4 @@ specification wins.
 | 9 | TypeScript 6.0.3 | typescript-eslint does not yet accept TypeScript 7 |
 | 10 | No router, state or graph library | One short flow; hand-written SVG |
 | 11 | The feasibility check clears its equation cache, and bundle verification runs in the solver process | No table stays in server memory between requests; slow input cannot stall the server |
+| 12 | Limitations live in `docs/KNOWN_LIMITATIONS.md`; no second limitations file | One place to keep current |

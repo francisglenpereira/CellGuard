@@ -1,0 +1,14 @@
+# Render blueprint for the public demo: small limits, sample data only.
+services:
+  - type: web
+    name: cellguard
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: CELLGUARD_DEMO
+        value: "1"
+      - key: CELLGUARD_MAX_SIDE
+        value: "20"
+      - key: CELLGUARD_MAX_JOBS
+        value: "1"

@@ -14,4 +14,4 @@
 | F9 | Exports | PUSHED | b752b93074 |
 | F10 | REST API | PUSHED | cffca9d78b |
 | F11 | Web interface | PUSHED | 2659eaae75 |
-| F12 | Docker, deployment and documentation | NOT STARTED |  |
+| F12 | Docker, deployment and documentation | VERIFIED |  |

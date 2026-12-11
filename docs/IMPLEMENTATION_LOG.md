@@ -463,3 +463,41 @@ Found in review, each reproduced by a test before the fix.
 - Added a live-server test that disconnecting stops the solver process.
 
 Verification: 134 backend tests, 24 frontend tests, 3 browser tests passed.
+
+## F12 — Docker, deployment and documentation (2026-12-11)
+
+**Objective:** Make the project installable, deployable and understandable.
+
+**Design decisions**
+- One container serving API and web app
+- Demo limits set by environment variables
+
+**Mathematics:** none
+
+**Files created** (18): `.dockerignore`, `Dockerfile`, `THIRD_PARTY_LICENSES.md`, `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT_ROADMAP.md`, `docs/INSTALLATION.md`, `docs/MATHEMATICAL_FOUNDATIONS.md`, `docs/PROJECT_SCOPE.md`, `docs/REFERENCES.md`, `docs/TESTING.md`, `docs/features/F12_RELEASE.md`, `docs/images/home.png`, `docs/images/results.png`, `render.yaml`, `scripts/benchmark.py`, `scripts/crosscheck.py`, `scripts/licences.py`, `scripts/smoke.sh`
+
+**Files modified** (4): `github/workflows/ci.yml`, `README.md`, `docs/DECISIONS.md`, `docs/KNOWN_LIMITATIONS.md`
+
+**Unit tests added:** existing suites
+
+**Integration tests added:** scripts/smoke.sh passed against a local server; scripts/crosscheck.py 3000 tables (9,925 cells) matched enumeration; Docker build is verified by the CI docker job
+
+**Verification**
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 32 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 134 passed in 26.15s |
+| `npm run -s lint` (frontend) | 0 | no output |
+| `npm run -s typecheck` (frontend) | 0 | no output |
+| `npm test` (frontend) | 0 | Tests  24 passed (24) |
+| `npm run -s build` (frontend) | 0 | ✓ built in 213ms |
+| `npx playwright test` (e2e) | 0 | 3 passed (18.2s) |
+
+**Issues and fixes**
+- Docker Desktop was not running locally, so the image is built only in CI
+
+**Remaining limitations**
+- Public demo not deployed: needs a Render account
+- No project licence chosen

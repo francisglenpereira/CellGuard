@@ -64,3 +64,15 @@ jobs:
         working-directory: frontend
       - run: npm ci && npx playwright install --with-deps chromium && npx playwright test
         working-directory: e2e
+
+  docker:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t cellguard .
+      - name: Smoke test the container
+        run: |
+          docker run -d --name cg -p 8000:8000 -e CELLGUARD_DEMO=1 cellguard
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8000/api/health && break; sleep 1; done
+          bash scripts/smoke.sh http://127.0.0.1:8000
