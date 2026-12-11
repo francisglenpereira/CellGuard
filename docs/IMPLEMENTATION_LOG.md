@@ -254,3 +254,7 @@
 
 **Remaining limitations**
 - none
+
+**Commit:** `ad2b70bc38b9497fb20c108cf691ab0411ebc3f5`
+
+**Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
