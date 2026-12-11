@@ -368,3 +368,38 @@
 **Commit:** `b752b9307400f9bc72d96003c4436d94b20001ca`
 
 **Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
+
+## F10 — REST API (2026-12-11)
+
+**Objective:** Expose the engine to the web interface safely.
+
+**Design decisions**
+- spawn-based solver process, killed on timeout or disconnect
+- Raw-body CSV upload; python-multipart removed
+- NDJSON streaming
+- Server recomputes the audit for every export
+
+**Mathematics:** none
+
+**Files created** (11): `backend/cellguard/__main__.py`, `backend/cellguard/api/__init__.py`, `backend/cellguard/api/app.py`, `backend/cellguard/api/jobs.py`, `backend/cellguard/api/schemas.py`, `backend/cellguard/api/worker.py`, `backend/tests/integration/test_api.py`, `docs/API.md`, `docs/features/F10_API.md`, `samples/clinic_visits.csv`, `samples/lone_cell.csv`
+
+**Files modified** (2): `ackend/pyproject.toml`, `docs/DECISIONS.md`
+
+**Unit tests added:** none
+
+**Integration tests added:** tests/integration/test_api.py: full workflow with the real solver process, bad input, limits, timeout, cancellation, logging, headers
+
+**Verification**
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 32 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 127 passed in 23.55s |
+
+**Issues and fixes**
+- On Windows, Connection.poll raises BrokenPipeError when the child exits; four tests failed until handled
+- Silenced one Starlette test-client deprecation notice
+
+**Remaining limitations**
+- No rate limiting beyond the concurrent-job limit

@@ -13,7 +13,6 @@ dependencies = [
   "fastapi==0.167.0",
   "uvicorn==0.56.0",
   "pydantic==2.14.4",
-  "python-multipart==0.0.34",
 ]
 
 [project.optional-dependencies]
@@ -34,7 +33,10 @@ include = ["cellguard*"]
 testpaths = ["tests"]
 pythonpath = ["tests"]
 addopts = "-q --strict-markers"
-filterwarnings = ["error::pytest.PytestUnraisableExceptionWarning"]
+filterwarnings = [
+  "error::pytest.PytestUnraisableExceptionWarning",
+  "ignore:Using `httpx` with `starlette.testclient`",  # FastAPI test client notice
+]
 
 [tool.ruff]
 line-length = 100

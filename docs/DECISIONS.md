@@ -9,3 +9,6 @@ specification wins.
 | 2 | Commit with the already configured Git identity | It is the owner's own address and appears on their résumé |
 | 3 | No `LICENSE` file yet | Specification recommends MIT but the owner has not confirmed it |
 | 4 | Spec roadmap numbering (F0–F12) rather than the 30-step list in the build request | Same work, grouped; the request allows combining coupled tasks |
+| 5 | CSV is sent as the raw request body; `python-multipart` removed | Nothing is spooled to disk, and one dependency less |
+| 6 | Time budget 60 s, 2 concurrent solver processes, 50×50 by default; all configurable by environment | Specification requires limits without fixing values |
+| 7 | Exports recompute the audit on the server | A stateless server must not trust findings sent by the client |

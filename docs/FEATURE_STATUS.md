@@ -12,6 +12,6 @@
 | F7 | Graph, bridges and cycles | PUSHED | a680ea31ce |
 | F8 | Repair engine | PUSHED | d558353d7a |
 | F9 | Exports | PUSHED | b752b93074 |
-| F10 | REST API | NOT STARTED |  |
+| F10 | REST API | VERIFIED |  |
 | F11 | Web interface | NOT STARTED |  |
 | F12 | Docker, deployment and documentation | NOT STARTED |  |
