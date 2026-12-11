@@ -403,3 +403,7 @@
 
 **Remaining limitations**
 - No rate limiting beyond the concurrent-job limit
+
+**Commit:** `cffca9d78b90e422f5791ab2f91c8a36bb5791b1`
+
+**Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
