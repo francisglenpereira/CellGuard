@@ -521,3 +521,43 @@ Verification: 134 backend tests, 24 frontend tests, 3 browser tests passed.
 ## Licence added, 2026-12-11
 
 The owner chose MIT. This closes the "no project licence" item in the handover above.
+
+## F13 — Visual design (2026-12-11)
+
+**Objective:** A professional, legible look without changing any feature.
+
+**Design decisions**
+- White sheets on a tinted desk with a faint cell grid
+- Petrol header and home band; one signature element, the leaked hatched table
+- Self-hosted fonts
+
+**Mathematics:** none
+
+**Files created** (2): `docs/features/F13_VISUAL_DESIGN.md`, `e2e/design.spec.ts`
+
+**Files modified** (11): `HIRD_PARTY_LICENSES.md`, `docs/DECISIONS.md`, `docs/KNOWN_LIMITATIONS.md`, `docs/images/home.png`, `docs/images/results.png`, `frontend/package-lock.json`, `frontend/package.json`, `frontend/src/App.tsx`, `frontend/src/components/AuditTable.tsx`, `frontend/src/main.tsx`, `frontend/src/styles.css`
+
+**Unit tests added:** existing suites unchanged
+
+**Integration tests added:** e2e/design.spec.ts: every screen and the error, expanded and repaired states at 1280 and 375 px; written first and seen to fail on the old design
+
+**Verification**
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 32 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 134 passed in 28.04s |
+| `npm run -s lint` (frontend) | 0 | no output |
+| `npm run -s typecheck` (frontend) | 0 | no output |
+| `npm test` (frontend) | 0 | Tests  24 passed (24) |
+| `npm run -s build` (frontend) | 0 | ✓ built in 334ms |
+| `npx playwright test` (e2e) | 0 | 7 passed (35.7s) |
+
+**Issues and fixes**
+- The 4x4 result table did not fit a phone
+- Result cells had noisy white chips on hatching
+- The divider above the action buttons stopped short
+
+**Remaining limitations**
+- Not checked in Firefox, Safari or with a screen reader

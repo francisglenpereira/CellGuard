@@ -18,3 +18,4 @@ specification wins.
 | 11 | The feasibility check clears its equation cache, and bundle verification runs in the solver process | No table stays in server memory between requests; slow input cannot stall the server |
 | 12 | Limitations live in `docs/KNOWN_LIMITATIONS.md`; no second limitations file | One place to keep current |
 | 13 | MIT licence, chosen by the owner on 2026-12-11 | Replaces entry 3 |
+| 14 | Source Serif 4 and Source Sans 3, shipped with the app (OFL) | Same look on every system, still no outside requests |

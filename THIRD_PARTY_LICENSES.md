@@ -28,6 +28,8 @@ which are included in the installed package.
 
 | Package | Version | Licence |
 |---|---|---|
+| @fontsource-variable/source-sans-3 | 5.3.2 | OFL-1.1 |
+| @fontsource-variable/source-serif-4 | 5.3.2 | OFL-1.1 |
 | react | 19.3.1 | MIT |
 | react-dom | 19.3.1 | MIT |
 | scheduler | 0.28.0 | MIT |

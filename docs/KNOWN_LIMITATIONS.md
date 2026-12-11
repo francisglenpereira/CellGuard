@@ -15,5 +15,6 @@
 - Tables up to 50×50 (20×20 on the demo configuration). Audits stop at the time budget and the
   remaining cells stay unverified.
 - Not tested with screen readers, Firefox or Safari. The grid has no arrow-key navigation.
+- On narrow phones result cells show the status symbol without its words; the detail panel has both.
 - The hosted demo is configured but not deployed.
 - The Docker image is built and smoke-tested in CI; it has not been run on the author's machine.

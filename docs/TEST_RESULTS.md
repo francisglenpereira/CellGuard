@@ -115,3 +115,16 @@ Recorded by running the commands; newest last.
 | `npm test` (frontend) | 0 | Tests  24 passed (24) |
 | `npm run -s build` (frontend) | 0 | ✓ built in 213ms |
 | `npx playwright test` (e2e) | 0 | 3 passed (18.2s) |
+
+## After F13 (2026-12-11)
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 32 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 134 passed in 28.04s |
+| `npm run -s lint` (frontend) | 0 | no output |
+| `npm run -s typecheck` (frontend) | 0 | no output |
+| `npm test` (frontend) | 0 | Tests  24 passed (24) |
+| `npm run -s build` (frontend) | 0 | ✓ built in 334ms |
+| `npx playwright test` (e2e) | 0 | 7 passed (35.7s) |

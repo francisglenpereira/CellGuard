@@ -64,13 +64,17 @@ export default function App() {
           <Home onNew={() => { setDraft(emptyDraft()); go('create'); }} onSample={openSample}
             onOpen={(saved) => { setDraft(saved); go('prepare'); }} />
         )}
-        {view === 'create' && <Create draft={draft} onChange={setDraft} onContinue={() => go('prepare')} />}
-        {view === 'prepare' && (
-          <Prepare draft={draft} maxSide={info?.limits.max_side ?? 50} onChange={setDraft}
-            onContinue={() => go('configure')} />
+        {view !== 'home' && (
+          <div className={`sheet ${view}`}>
+            {view === 'create' && <Create draft={draft} onChange={setDraft} onContinue={() => go('prepare')} />}
+            {view === 'prepare' && (
+              <Prepare draft={draft} maxSide={info?.limits.max_side ?? 50} onChange={setDraft}
+                onContinue={() => go('configure')} />
+            )}
+            {view === 'configure' && <Configure draft={draft} onChange={setDraft} onRun={() => go('results')} />}
+            {view === 'results' && <Results draft={draft} onChange={setDraft} />}
+          </div>
         )}
-        {view === 'configure' && <Configure draft={draft} onChange={setDraft} onRun={() => go('results')} />}
-        {view === 'results' && <Results draft={draft} onChange={setDraft} />}
       </main>
     </>
   );

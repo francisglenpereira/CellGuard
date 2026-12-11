@@ -27,7 +27,7 @@ export function AuditTable({ draft, order, findings, selected, onlyExposed, onSe
         <button className="cell" aria-pressed={selected === k} onClick={() => onSelect(k)}
           aria-label={`${label}, ${draft.cols[c]}: ${status.label.toLowerCase()}, ${interval(finding)}`}>
           <span className="value">{interval(finding)}</span>
-          <span className="state"><span aria-hidden="true">{status.icon}</span> {status.label}</span>
+          <span className="state"><span aria-hidden="true">{status.icon}</span> <span className="word">{status.label}</span></span>
           {draft.accepted.includes(k) && <span className="badge">added</span>}
         </button>
       </td>
