@@ -258,3 +258,35 @@
 **Commit:** `ad2b70bc38b9497fb20c108cf691ab0411ebc3f5`
 
 **Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
+
+## F7 — Graph, bridges and cycles (2026-12-11)
+
+**Objective:** Explain disclosures structurally and give the graph view its data.
+
+**Design decisions**
+- Iterative Tarjan, so large tables cannot overflow the stack
+- Bridge cells use the cut certificate, verified by the checker before use
+
+**Mathematics:** Bipartite hidden-cell graph; directed residual cycles for zeros and caps
+
+**Files created** (4): `backend/cellguard/graph/__init__.py`, `backend/cellguard/graph/analysis.py`, `backend/tests/unit/test_graph.py`, `docs/features/F07_GRAPH.md`
+
+**Files modified** (1): `ackend/cellguard/audit.py`
+
+**Unit tests added:** bridge cases, 10,000-edge path, NetworkX agreement on 300 graphs, residual-cycle property on 200 tables, R1C3 arithmetic
+
+**Integration tests added:** none
+
+**Verification**
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 21 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 102 passed in 6.29s |
+
+**Issues and fixes**
+- none
+
+**Remaining limitations**
+- none

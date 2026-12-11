@@ -9,7 +9,7 @@
 | F4 | Exact checker | PUSHED | 3076126d97 |
 | F5 | LP bounds, witnesses and certificates | PUSHED | 0572a93e34 |
 | F6 | Classification and explanation | PUSHED | ad2b70bc38 |
-| F7 | Graph, bridges and cycles | NOT STARTED |  |
+| F7 | Graph, bridges and cycles | VERIFIED |  |
 | F8 | Repair engine | NOT STARTED |  |
 | F9 | Exports | NOT STARTED |  |
 | F10 | REST API | NOT STARTED |  |
