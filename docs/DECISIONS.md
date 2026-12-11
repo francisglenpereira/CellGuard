@@ -12,3 +12,6 @@ specification wins.
 | 5 | CSV is sent as the raw request body; `python-multipart` removed | Nothing is spooled to disk, and one dependency less |
 | 6 | Time budget 60 s, 2 concurrent solver processes, 50×50 by default; all configurable by environment | Specification requires limits without fixing values |
 | 7 | Exports recompute the audit on the server | A stateless server must not trust findings sent by the client |
+| 8 | Recent audits use `localStorage`, not IndexedDB | A few small records; same privacy; simpler to test |
+| 9 | TypeScript 6.0.3 | typescript-eslint does not yet accept TypeScript 7 |
+| 10 | No router, state or graph library | One short flow; hand-written SVG |

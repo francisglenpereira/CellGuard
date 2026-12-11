@@ -407,3 +407,43 @@
 **Commit:** `cffca9d78b90e422f5791ab2f91c8a36bb5791b1`
 
 **Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
+
+## F11 — Web interface (2026-12-11)
+
+**Objective:** Make the whole audit workflow usable in a browser.
+
+**Design decisions**
+- Cells stay as text until checked so blanks cannot become zero
+- A run is finished only when the server says so
+- Hatched suppressed cells; text and icon for every status
+
+**Mathematics:** none
+
+**Files created** (36): `docs/features/F11_WEB_INTERFACE.md`, `e2e/package-lock.json`, `e2e/package.json`, `e2e/playwright.config.ts`, `e2e/workflow.spec.ts`, `frontend/eslint.config.js`, `frontend/index.html`, `frontend/package-lock.json`, `frontend/package.json`, `frontend/public/favicon.svg`, `frontend/src/App.test.tsx`, `frontend/src/App.tsx`, `frontend/src/components/AuditTable.tsx`, `frontend/src/components/CellDetail.tsx`, `frontend/src/components/DataGrid.tsx`, `frontend/src/components/ExportPanel.tsx`, `frontend/src/components/GraphView.tsx`, `frontend/src/components/RepairPanel.tsx`, `frontend/src/lib/api.ts`, `frontend/src/lib/draft.test.ts`, `frontend/src/lib/draft.ts`, `frontend/src/lib/names.ts`, `frontend/src/lib/storage.ts`, `frontend/src/lib/types.ts`, `frontend/src/lib/useAudit.ts`, `frontend/src/main.tsx`, `frontend/src/pages/Configure.tsx`, `frontend/src/pages/Create.tsx`, `frontend/src/pages/Home.tsx`, `frontend/src/pages/Prepare.tsx`, `frontend/src/pages/Results.tsx`, `frontend/src/styles.css`, `frontend/src/test/recorded.json`, `frontend/src/test/server.ts`, `frontend/tsconfig.json`, `frontend/vite.config.ts`
+
+**Files modified** (2): `github/workflows/ci.yml`, `docs/DECISIONS.md`
+
+**Unit tests added:** 23 Vitest tests (draft logic, screens), written and run red before the components existed
+
+**Integration tests added:** 3 Playwright tests against the real server: full workflow, keyboard entry, bad upload
+
+**Verification**
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 32 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 127 passed in 22.87s |
+| `npm run -s lint` (frontend) | 0 | no output |
+| `npm run -s typecheck` (frontend) | 0 | no output |
+| `npm test` (frontend) | 0 | Tests  23 passed (23) |
+| `npm run -s build` (frontend) | 0 | ✓ built in 214ms |
+| `npx playwright test` (e2e) | 0 | 3 passed (16.9s) |
+
+**Issues and fixes**
+- Graph scrolled sideways in narrow windows; the SVG now scales
+- One oversized shell command was refused by the tool and files were written individually
+
+**Remaining limitations**
+- Not tested with a screen reader, Firefox or Safari
+- The grid is plain inputs without arrow-key navigation
