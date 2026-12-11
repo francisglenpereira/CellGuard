@@ -222,3 +222,35 @@
 **Commit:** `0572a93e34d351fdf450b74fe5786563d160cc6a`
 
 **Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
+
+## F6 — Classification and explanation (2026-12-11)
+
+**Objective:** Turn proven bounds into statuses and readable arithmetic.
+
+**Design decisions**
+- Normalisation shifts multipliers within a connected block, which preserves A'y and y.b
+- audit() is the single entry point used by API, repair and export
+
+**Mathematics:** Exact / narrow / no disclosure / unverified classification
+
+**Files created** (6): `backend/cellguard/audit.py`, `backend/cellguard/classify/__init__.py`, `backend/cellguard/classify/explain.py`, `backend/cellguard/classify/status.py`, `backend/tests/unit/test_classify.py`, `docs/features/F06_CLASSIFICATION_EXPLANATION.md`
+
+**Files modified** (0): none
+
+**Unit tests added:** status boundaries, hand certificate arithmetic, shift normalisation, 100-table property that every explanation comes from a valid certificate
+
+**Integration tests added:** none
+
+**Verification**
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 19 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 96 passed in 4.39s |
+
+**Issues and fixes**
+- none
+
+**Remaining limitations**
+- none

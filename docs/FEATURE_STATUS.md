@@ -8,7 +8,7 @@
 | F3 | Constraint builder and brute-force oracle | PUSHED | 190a6d8cc6 |
 | F4 | Exact checker | PUSHED | 3076126d97 |
 | F5 | LP bounds, witnesses and certificates | PUSHED | 0572a93e34 |
-| F6 | Classification and explanation | NOT STARTED |  |
+| F6 | Classification and explanation | VERIFIED |  |
 | F7 | Graph, bridges and cycles | NOT STARTED |  |
 | F8 | Repair engine | NOT STARTED |  |
 | F9 | Exports | NOT STARTED |  |

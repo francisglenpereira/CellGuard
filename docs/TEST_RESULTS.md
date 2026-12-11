@@ -49,3 +49,11 @@ Recorded by running the commands; newest last.
 | `python -m ruff check .` (backend) | 0 | All checks passed! |
 | `python -m mypy` (backend) | 0 | Success: no issues found in 15 source files |
 | `python -m pytest -p no:cacheprovider` (backend) | 0 | 85 passed in 3.83s |
+
+## After F6 (2026-12-11)
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 19 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 96 passed in 4.39s |
