@@ -111,3 +111,36 @@
 **Commit:** `1e7875fa3f5258497bb3108c5c94cfb13eda6179`
 
 **Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
+
+## F3 — Constraint builder and brute-force oracle (2026-12-11)
+
+**Objective:** Express an outsider's knowledge as Ax = b with bounds.
+
+**Design decisions**
+- Sparse form: each equation lists its member variables
+- Sensitive = marked primary cells, or all hidden cells if none are marked
+- The oracle lives in tests/ and imports nothing from the model
+
+**Mathematics:** Bipartite incidence system; upper bound = min of the two line residuals, optionally the threshold
+
+**Files created** (7): `backend/cellguard/domain/config.py`, `backend/cellguard/model/__init__.py`, `backend/cellguard/model/system.py`, `backend/tests/fixtures_tables.py`, `backend/tests/oracle.py`, `backend/tests/unit/test_model.py`, `docs/features/F03_CONSTRAINT_BUILDER.md`
+
+**Files modified** (1): `ackend/pyproject.toml`
+
+**Unit tests added:** tests/unit/test_model.py including a Hypothesis property (150 random tables) and the 168-table golden count (watched failing on missing module)
+
+**Integration tests added:** none
+
+**Verification**
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 10 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 64 passed in 2.43s |
+
+**Issues and fixes**
+- none
+
+**Remaining limitations**
+- Assumptions are the two listed; arbitrary per-cell attacker bounds are version 2
