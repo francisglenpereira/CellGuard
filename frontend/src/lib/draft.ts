@@ -17,6 +17,8 @@ export type Draft = {
   marked: string[]; // sensitive cells (primary suppression)
   accepted: string[]; // repair suggestions the user accepted (complementary suppression)
   rejected: string[];
+  history: string[][]; // earlier accepted sets, for Undo
+  baseline: Record<string, string>; // intervals before any repair
   requiredWidth: number;
   threshold: number;
   includeZero: boolean;
@@ -41,6 +43,8 @@ export function emptyDraft(rows = 3, cols = 3): Draft {
     marked: [],
     accepted: [],
     rejected: [],
+    history: [],
+    baseline: {},
     requiredWidth: 5,
     threshold: 4,
     includeZero: false,
@@ -48,6 +52,9 @@ export function emptyDraft(rows = 3, cols = 3): Draft {
     atLeast: false,
   };
 }
+
+/** Spread into a draft whenever the figures or the protection settings change. */
+export const NO_REPAIRS = { accepted: [], rejected: [], history: [], baseline: {} };
 
 export function fromTable(base: Draft, table: TableData): Draft {
   return {
@@ -59,8 +66,7 @@ export function fromTable(base: Draft, table: TableData): Draft {
     colTotals: table.col_totals.map(String),
     grandTotal: String(table.grand_total),
     marked: [],
-    accepted: [],
-    rejected: [],
+    ...NO_REPAIRS,
   };
 }
 
@@ -136,5 +142,7 @@ export function resize(d: Draft, dRows: number, dCols: number, max = 50): Draft 
     marked: d.marked.filter(inside),
     accepted: d.accepted.filter(inside),
     rejected: d.rejected.filter(inside),
+    history: [],
+    baseline: {},
   };
 }

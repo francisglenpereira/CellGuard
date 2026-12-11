@@ -5,6 +5,7 @@ import io
 import json
 from dataclasses import replace
 
+import pytest
 from fixtures_tables import REFERENCE_HIDDEN, REFERENCE_TRUE, reference, table_from
 
 from cellguard.audit import audit
@@ -73,3 +74,11 @@ def test_changed_or_broken_bundles_are_rejected() -> None:
     for bad in (claim, total, missing, witness, {}, {"format": "cellguard-proof-bundle"},
                 [], {**good, "findings": [{"cell": "x"}]}):
         assert verify_bundle(bad)["valid"] is False
+
+
+@pytest.mark.parametrize("number", ["1e1000000000", "1.5", "9" * 5000, "1/0", " 1"])
+def test_only_small_plain_fractions_are_read_from_a_bundle(number: str) -> None:
+    bundle = proof_bundle("demo", reference(), Config(), list(audit(reference(), Config())))
+    bundle = json.loads(json.dumps(bundle))
+    bundle["findings"][2]["upper"]["multipliers"][0][2] = number
+    assert verify_bundle(bundle)["valid"] is False

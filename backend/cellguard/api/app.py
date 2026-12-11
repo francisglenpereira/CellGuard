@@ -2,6 +2,7 @@
 
 import json
 import os
+import time
 from collections.abc import AsyncGenerator, Awaitable, Callable
 from contextlib import aclosing
 from pathlib import Path
@@ -11,6 +12,7 @@ from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from cellguard import __version__
 from cellguard.api.schemas import ExportIn, Job, RepairIn, ValidateIn
@@ -41,21 +43,42 @@ CSP = ("default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' dat
        "object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
 
 
-class _TooLarge(Exception):
-    pass
-
-
-async def _body(request: Request, limit: int) -> bytes:
-    data = bytearray()
-    async for chunk in request.stream():
-        data += chunk
-        if len(data) > limit:
-            raise _TooLarge
-    return bytes(data)
-
-
 def _issues(issues: list[Issue], status: int = 422) -> JSONResponse:
     return JSONResponse({"issues": [vars(i) for i in issues]}, status_code=status)
+
+
+class BodyLimit:
+    """Count the bytes as they arrive, so a request without Content-Length cannot skip the cap."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        path = scope["path"]
+        cap = {"/api/verify": BUNDLE_LIMIT, "/api/parse": MAX_BYTES}.get(path, JSON_LIMIT)
+        body = bytearray()
+        more = True
+        while more:
+            message = await receive()
+            if message["type"] != "http.request":
+                return None
+            body += message.get("body", b"")
+            more = message.get("more_body", False)
+            if len(body) > cap:
+                response = _issues([Issue(None, None, "The upload is too large.")], 413)
+                return await response(scope, receive, send)
+        replayed = False
+
+        async def replay() -> Message:
+            nonlocal replayed
+            if replayed:
+                return await receive()  # later messages are disconnect notices
+            replayed = True
+            return {"type": "http.request", "body": bytes(body), "more_body": False}
+
+        await self.app(scope, replay, send)
 
 
 def create_app() -> FastAPI:
@@ -84,19 +107,6 @@ def create_app() -> FastAPI:
     async def invalid(_: Request, error: RequestValidationError) -> JSONResponse:
         where = sorted({".".join(map(str, e["loc"][1:])) for e in error.errors()})[:10]
         return _issues([Issue(None, None, f"Invalid request field: {w}") for w in where])
-
-    @app.exception_handler(_TooLarge)
-    async def too_large(_: Request, __: _TooLarge) -> JSONResponse:
-        return _issues([Issue(None, None, "The upload is too large.")], 413)
-
-    @app.middleware("http")
-    async def limit(request: Request,
-                    call_next: Callable[[Request], Awaitable[Response]]) -> Response:
-        cap = BUNDLE_LIMIT if request.url.path == "/api/verify" else JSON_LIMIT
-        declared = request.headers.get("content-length", "0")
-        if declared.isdigit() and int(declared) > cap:
-            return _issues([Issue(None, None, "The upload is too large.")], 413)
-        return await call_next(request)
 
     def too_big(table: Table) -> list[Issue]:
         if max(table.shape) <= max_side:
@@ -144,7 +154,7 @@ def create_app() -> FastAPI:
 
     @app.post("/api/parse")
     async def parse(request: Request) -> Response:
-        data = await _body(request, MAX_BYTES)
+        data = await request.body()
         try:
             table = parse_csv(data)
         except ParseError as error:
@@ -165,12 +175,14 @@ def create_app() -> FastAPI:
         small: list[list[int]] = []
         if not issues:
             try:
-                list(solve_bounds(table, config, only=()))  # feasibility only
+                deadline = time.monotonic() + budget
+                list(solve_bounds(table, config, deadline, only=()))  # feasibility only
             except InfeasibleError as error:
                 issues = [Issue(None, None, str(error))]
             hidden = [list(c) for c in hidden_cells(table, config)]
             small = sorted(map(list, apply_threshold(table, config.threshold, body.include_zero)))
         sensitive = [] if issues else sorted(map(list, build_system(table, config).sensitive))
+        build_system.cache_clear()  # the server keeps no table between requests
         return JSONResponse({"issues": [vars(i) for i in issues], "hidden": hidden,
                              "sensitive": sensitive, "small_cells": small})
 
@@ -208,13 +220,16 @@ def create_app() -> FastAPI:
 
     @app.post("/api/verify")
     async def verify(request: Request) -> Response:
-        data = await _body(request, BUNDLE_LIMIT)
         try:
-            bundle = json.loads(data)
+            bundle = json.loads(await request.body())
         except (ValueError, RecursionError):
             return _issues([Issue(None, None, "The file is not valid JSON.")])
-        return JSONResponse(verify_bundle(bundle))
+        if not isinstance(bundle, dict):
+            return JSONResponse(verify_bundle(bundle))
+        event = await result("verify", bundle)  # checking can be slow: same limits as an audit
+        return failure(event) if event["type"] == "error" else JSONResponse(event["result"])
 
+    app.add_middleware(BodyLimit)
     if static_dir.is_dir():
         app.mount("/", StaticFiles(directory=static_dir, html=True), name="web")
     return app

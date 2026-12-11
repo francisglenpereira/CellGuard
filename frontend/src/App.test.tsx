@@ -160,3 +160,20 @@ describe('results', () => {
     expect(await screen.findByRole('button', { name: /Delete/ })).toBeTruthy();
   });
 });
+
+describe('navigating away and back', () => {
+  it('keeps the repair history and the before values', async () => {
+    serve();
+    await toResults();
+    await click('Repair');
+    await click('Suggest cells to hide');
+    await click('Accept');
+    await click('Re-audit');
+    await screen.findByText('All 9 hidden cells checked.');
+    await click('2. Protection');
+    await click('Run audit');
+    await click('Repair');
+    expect(screen.getByRole('button', { name: 'Undo' })).toHaveProperty('disabled', false);
+    expect(screen.getByRole('row', { name: /R1, C3 3 3/ })).toBeTruthy();
+  });
+});

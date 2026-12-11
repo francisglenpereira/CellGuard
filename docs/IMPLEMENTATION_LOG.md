@@ -451,3 +451,15 @@
 **Commit:** `2659eaae755b93a303597fcd8a44181e5ff834ed`
 
 **Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
+
+## Hardening fixes after F11
+
+Found in review, each reproduced by a test before the fix.
+
+- A request without `Content-Length` skipped the upload cap. Now counted as it arrives.
+- A bundle multiplier such as `1e1000000000` hung verification. Only small plain fractions are read.
+- Verification ran inside the web process. It now uses the time-limited solver process.
+- Leaving Results lost Undo and the "before" values after a repair. Both now live in the draft.
+- Added a live-server test that disconnecting stops the solver process.
+
+Verification: 134 backend tests, 24 frontend tests, 3 browser tests passed.

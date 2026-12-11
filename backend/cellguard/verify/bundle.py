@@ -1,5 +1,6 @@
 """Re-check a downloaded proof bundle. Uses only the exact checker."""
 
+import re
 from fractions import Fraction
 from typing import Any
 
@@ -7,6 +8,15 @@ from cellguard.domain.config import Config
 from cellguard.domain.proof import Certificate
 from cellguard.domain.table import Cell, Table
 from cellguard.verify.checker import check_certificate, check_witness, hidden_bounds
+
+_FRACTION = re.compile(r"-?[0-9]{1,9}(/[1-9][0-9]{0,8})?")
+
+
+def _fraction(text: Any) -> Fraction:
+    """Fraction() alone would accept "1e1000000000" and run out of memory building it."""
+    if not isinstance(text, str) or not _FRACTION.fullmatch(text):
+        raise ValueError("expected a small fraction")
+    return Fraction(text)
 
 
 def _int(value: Any) -> int:
@@ -57,7 +67,7 @@ def verify_bundle(data: Any) -> dict[str, Any]:
                     problems.append(f"Cell {list(cell)} has no {sense} proof.")
                     sound = False
                     continue
-                multipliers = tuple(((str(kind), _int(i)), Fraction(str(v)))
+                multipliers = tuple(((str(kind), _int(i)), _fraction(v))
                                     for kind, i, v in proof["multipliers"])
                 claim = _int(proof["bound"])
                 filling = data["witnesses"][_int(proof["witness"])]

@@ -4,8 +4,12 @@ import asyncio
 import json
 import logging
 import multiprocessing
+import threading
+import time
 
+import httpx
 import pytest
+import uvicorn
 from fastapi.testclient import TestClient
 from fixtures_tables import REFERENCE_CSV, REFERENCE_INTERVALS
 
@@ -143,3 +147,39 @@ def test_security_headers(client: TestClient) -> None:
     assert headers["x-content-type-options"] == "nosniff"
     assert "default-src 'self'" in headers["content-security-policy"]
     assert headers["cache-control"] == "no-store"
+
+
+def test_size_limit_holds_without_a_declared_length(client: TestClient) -> None:
+    def chunks():  # type: ignore[no-untyped-def]
+        for _ in range(40):
+            yield b" " * 100_000
+
+    response = client.post("/api/audit", content=chunks(),
+                           headers={"content-type": "application/json"})
+    assert response.status_code == 413
+
+
+def test_disconnecting_from_a_live_server_stops_the_solver(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CELLGUARD_TIME_BUDGET", "300")
+    server = uvicorn.Server(uvicorn.Config(create_app(), port=8765, log_level="warning"))
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    try:
+        deadline = time.monotonic() + 15
+        while not server.started and time.monotonic() < deadline:
+            time.sleep(0.05)
+        n = 50  # every cell hidden: far longer than this test waits
+        big = {"row_labels": [f"r{i}" for i in range(n)], "col_labels": [f"c{i}" for i in range(n)],
+               "values": [[None] * n for _ in range(n)], "row_totals": [n * 5] * n,
+               "col_totals": [n * 5] * n, "grand_total": n * n * 5}
+        with httpx.stream("POST", "http://127.0.0.1:8765/api/audit",
+                          json={"table": big, "config": CONFIG}, timeout=30) as response:
+            next(response.iter_lines())
+            assert multiprocessing.active_children()
+        deadline = time.monotonic() + 15
+        while multiprocessing.active_children() and time.monotonic() < deadline:
+            time.sleep(0.1)
+        assert multiprocessing.active_children() == []
+    finally:
+        server.should_exit = True
+        thread.join(10)

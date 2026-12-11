@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import * as api from '../lib/api';
-import { key, toPayload, type Draft } from '../lib/draft';
+import { NO_REPAIRS, key, toPayload, type Draft } from '../lib/draft';
 
 type Props = { draft: Draft; onChange: (d: Draft) => void; onRun: () => void };
 
@@ -9,7 +9,7 @@ export function Configure({ draft, onChange, onRun }: Props) {
   const preparing = draft.mode === 'prepare';
   const set = (next: Partial<Draft>) => {
     setProblem('');
-    onChange({ ...draft, ...next, accepted: [], rejected: [] });
+    onChange({ ...draft, ...next, ...NO_REPAIRS });
   };
   const suppressed = (r: number, c: number) => draft.cells[r][c].trim().toUpperCase() === 'S';
   const anyHidden =

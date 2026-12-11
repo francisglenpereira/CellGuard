@@ -13,6 +13,7 @@ from cellguard.model.system import hidden_cells, validate_config
 from cellguard.repair.search import suggest
 from cellguard.solve.bounds import InfeasibleError
 from cellguard.validation.table_checks import validate_table
+from cellguard.verify.bundle import verify_bundle
 
 Event = dict[str, Any]
 
@@ -26,10 +27,17 @@ def _pairs(pairs: list[list[int]]) -> list[tuple[int, int]]:
 
 
 def run(name: str, payload: dict[str, Any], budget: float) -> Iterator[Event]:
+    if name == "verify":
+        yield {"type": "result", "result": verify_bundle(payload)}
+        return
     deadline = time.monotonic() + budget
     model = {"audit": Job, "repair": RepairIn}.get(name, ExportIn)
     request = model.model_validate(payload)
-    table, config = request.table.to_domain(), request.config.to_domain()
+    try:
+        table, config = request.table.to_domain(), request.config.to_domain()
+    except ValueError as error:
+        yield _error("invalid", str(error))
+        return
     issues = validate_table(table) or validate_config(table, config)
     if issues:
         yield _error("invalid", " ".join(i.message for i in issues[:5]))

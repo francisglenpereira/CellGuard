@@ -1,11 +1,11 @@
-import type { Draft } from '../lib/draft';
+import { NO_REPAIRS, type Draft } from '../lib/draft';
 import type { Issue } from '../lib/types';
 
 type Props = { draft: Draft; issues: Issue[]; onChange: (d: Draft) => void };
 
 export function DataGrid({ draft, issues, onChange }: Props) {
   const bad = (row: number | null, col: number | null) => issues.some((i) => i.row === row && i.col === col);
-  const edit = (next: Partial<Draft>) => onChange({ ...draft, ...next, accepted: [], rejected: [] });
+  const edit = (next: Partial<Draft>) => onChange({ ...draft, ...next, ...NO_REPAIRS });
   const replace = (list: string[], i: number, v: string) => list.map((x, j) => (j === i ? v : x));
 
   const field = (label: string, value: string, set: (v: string) => void, invalid = false) => (

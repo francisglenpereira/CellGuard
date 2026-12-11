@@ -19,8 +19,6 @@ export function Results({ draft, onChange }: Props) {
   const [tab, setTab] = useState<(typeof TABS)[number]>('Table');
   const [selected, setSelected] = useState<string | null>(null);
   const [onlyExposed, setOnlyExposed] = useState(false);
-  const [history, setHistory] = useState<string[][]>([]);
-  const [baseline, setBaseline] = useState<Record<string, string>>({});
   const [audited, setAudited] = useState('');
   const latest = useRef(draft);
   useEffect(() => {
@@ -29,10 +27,12 @@ export function Results({ draft, onChange }: Props) {
 
   const onDone = useCallback((findings: Finding[]) => {
     if (!latest.current.accepted.length) {
-      setBaseline(Object.fromEntries(findings.map((f) => [key(...f.cell), interval(f)])));
+      const baseline = Object.fromEntries(findings.map((f) => [key(...f.cell), interval(f)]));
+      latest.current = { ...latest.current, baseline };
+      onChange(latest.current);
     }
     remember(latest.current);
-  }, []);
+  }, [onChange]);
   const { run, start, cancel } = useAudit(onDone);
 
   const reaudit = useCallback(() => {
@@ -55,12 +55,11 @@ export function Results({ draft, onChange }: Props) {
   const ready = run.phase === 'done';
 
   const accept = (cells: string[]) => {
-    setHistory([...history, draft.accepted]);
-    onChange({ ...draft, accepted: [...draft.accepted, ...cells] });
+    const history = [...draft.history, draft.accepted];
+    onChange({ ...draft, history, accepted: [...draft.accepted, ...cells] });
   };
   const undo = () => {
-    onChange({ ...draft, accepted: history[history.length - 1] });
-    setHistory(history.slice(0, -1));
+    onChange({ ...draft, accepted: draft.history[draft.history.length - 1], history: draft.history.slice(0, -1) });
   };
 
   return (
@@ -110,7 +109,7 @@ export function Results({ draft, onChange }: Props) {
                 <GraphView draft={draft} findings={run.findings} selected={selected} onSelect={setSelected} />
               )}
               {tab === 'Repair' && (
-                <RepairPanel draft={draft} findings={run.findings} baseline={baseline} history={history}
+                <RepairPanel draft={draft} findings={run.findings} baseline={draft.baseline} history={draft.history}
                   ready={ready} stale={stale} onAccept={accept} onUndo={undo} onReaudit={reaudit}
                   onReject={(cells) => onChange({ ...draft, rejected: [...draft.rejected, ...cells] })}
                   onClearRejected={() => onChange({ ...draft, rejected: [] })} />
