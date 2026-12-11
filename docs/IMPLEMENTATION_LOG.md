@@ -75,3 +75,35 @@
 **Commit:** `de4317f1dc0d19792242c64f3de44d23c22c6d7e`
 
 **Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
+
+## F2 — Validation (2026-12-11)
+
+**Objective:** Reject contradictory or malformed figures before computation.
+
+**Design decisions**
+- The same checks apply to CSV, manual entry and API input
+- Joint infeasibility is left to the solver
+
+**Mathematics:** Line residuals must be non-negative; both margins must sum to the grand total
+
+**Files created** (4): `backend/cellguard/validation/__init__.py`, `backend/cellguard/validation/table_checks.py`, `backend/tests/unit/test_validation.py`, `docs/features/F02_VALIDATION.md`
+
+**Files modified** (0): none
+
+**Unit tests added:** validation tests in tests/unit/test_validation.py (watched failing on missing module)
+
+**Integration tests added:** none
+
+**Verification**
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 7 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 51 passed in 1.58s |
+
+**Issues and fixes**
+- none
+
+**Remaining limitations**
+- Does not detect joint infeasibility
