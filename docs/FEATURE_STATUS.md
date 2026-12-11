@@ -5,7 +5,7 @@
 | F0 | Repository setup | PUSHED | 99169441e6 |
 | F1 | Table model and CSV parser | PUSHED | de4317f1dc |
 | F2 | Validation | PUSHED | 1e7875fa3f |
-| F3 | Constraint builder and brute-force oracle | VERIFIED |  |
+| F3 | Constraint builder and brute-force oracle | PUSHED | 190a6d8cc6 |
 | F4 | Exact checker | NOT STARTED |  |
 | F5 | LP bounds, witnesses and certificates | NOT STARTED |  |
 | F6 | Classification and explanation | NOT STARTED |  |

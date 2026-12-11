@@ -144,3 +144,7 @@
 
 **Remaining limitations**
 - Assumptions are the two listed; arbitrary per-cell attacker bounds are version 2
+
+**Commit:** `190a6d8cc6fa2738c29631968a522f836aaa5e46`
+
+**Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
