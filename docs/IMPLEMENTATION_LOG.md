@@ -71,3 +71,7 @@
 
 **Remaining limitations**
 - Semicolon-delimited files are not supported
+
+**Commit:** `de4317f1dc0d19792242c64f3de44d23c22c6d7e`
+
+**Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
