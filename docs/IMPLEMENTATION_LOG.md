@@ -501,3 +501,7 @@ Verification: 134 backend tests, 24 frontend tests, 3 browser tests passed.
 **Remaining limitations**
 - Public demo not deployed: needs a Render account
 - No project licence chosen
+
+**Commit:** `d0e9d8e6408a158569b534ec3fd5e28ee11a043a`
+
+**Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
