@@ -15,4 +15,4 @@
 | F10 | REST API | PUSHED | cffca9d78b |
 | F11 | Web interface | PUSHED | 2659eaae75 |
 | F12 | Docker, deployment and documentation | PUSHED | d0e9d8e640 |
-| F13 | Visual design | VERIFIED |  |
+| F13 | Visual design | PUSHED | c4d355ecb0 |

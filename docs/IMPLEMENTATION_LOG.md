@@ -561,3 +561,7 @@ The owner chose MIT. This closes the "no project licence" item in the handover a
 
 **Remaining limitations**
 - Not checked in Firefox, Safari or with a screen reader
+
+**Commit:** `c4d355ecb0df9c7944bbcf20b6aeca8f41e9ecc6`
+
+**Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
