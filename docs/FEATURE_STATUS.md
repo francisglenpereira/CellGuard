@@ -6,7 +6,7 @@
 | F1 | Table model and CSV parser | PUSHED | de4317f1dc |
 | F2 | Validation | PUSHED | 1e7875fa3f |
 | F3 | Constraint builder and brute-force oracle | PUSHED | 190a6d8cc6 |
-| F4 | Exact checker | VERIFIED |  |
+| F4 | Exact checker | PUSHED | 3076126d97 |
 | F5 | LP bounds, witnesses and certificates | NOT STARTED |  |
 | F6 | Classification and explanation | NOT STARTED |  |
 | F7 | Graph, bridges and cycles | NOT STARTED |  |
