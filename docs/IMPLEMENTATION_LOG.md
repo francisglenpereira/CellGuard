@@ -185,3 +185,36 @@
 **Commit:** `3076126d970d0a8f10805f07b33bf5fa65d7bcb2`
 
 **Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
+
+## F5 — LP bounds, witnesses and certificates (2026-12-11)
+
+**Objective:** Compute L and U for every hidden cell with a certificate and a witness each.
+
+**Design decisions**
+- One HiGHS model re-used across cells; only the objective changes
+- The checker decides verification, not the solver status
+- Optional monotonic deadline
+
+**Mathematics:** Two LPs per hidden cell; total unimodularity gives integral optima; duals form the certificate
+
+**Files created** (4): `backend/cellguard/solve/__init__.py`, `backend/cellguard/solve/bounds.py`, `backend/tests/properties/test_bounds.py`, `docs/features/F05_BOUNDS_CERTIFICATES.md`
+
+**Files modified** (0): none
+
+**Unit tests added:** golden intervals, 2x2 block [3,7], zero line, single cell, infeasible, expired budget, injected solver failure, useless duals
+
+**Integration tests added:** Hypothesis: 250 random tables against brute force with caps and lower limits; monotonicity and transposition on 80 more
+
+**Verification**
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 15 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 85 passed in 3.83s |
+
+**Issues and fixes**
+- First version of the wrong-duals test expected R1C1 to be unverified; for that cell y = 0 is a valid proof, so the test was corrected to target R1C3
+
+**Remaining limitations**
+- none
