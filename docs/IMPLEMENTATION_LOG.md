@@ -37,3 +37,37 @@
 **Commit:** `99169441e6140e3a8c35f1feb43673de8976680a`
 
 **Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.
+
+## F1 — Table model and CSV parser (2026-12-11)
+
+**Objective:** Turn CSV bytes into a typed table or a list of located errors.
+
+**Design decisions**
+- S marks a suppressed cell; 0 is an ordinary count; blank and NA are rejected
+- All cell errors are collected before failing
+- Messages cite positions only, so they are safe to log
+- Digits are matched with [0-9], so signs, decimals, exponents and non-ASCII digits are rejected
+
+**Mathematics:** none
+
+**Files created** (8): `backend/cellguard/domain/__init__.py`, `backend/cellguard/domain/table.py`, `backend/cellguard/io/__init__.py`, `backend/cellguard/io/csv_parser.py`, `backend/tests/unit/test_csv_parser.py`, `docs/features/F01_TABLE_PARSER.md`, `samples/reference_4x4.csv`, `samples/template.csv`
+
+**Files modified** (0): none
+
+**Unit tests added:** parser tests in tests/unit/test_csv_parser.py (written and run before the parser existed: import error)
+
+**Integration tests added:** none
+
+**Verification**
+
+| Command | Exit | Result |
+|---|--:|---|
+| `python -m ruff check .` (backend) | 0 | All checks passed! |
+| `python -m mypy` (backend) | 0 | Success: no issues found in 5 source files |
+| `python -m pytest -p no:cacheprovider` (backend) | 0 | 35 passed in 1.63s |
+
+**Issues and fixes**
+- none
+
+**Remaining limitations**
+- Semicolon-delimited files are not supported
