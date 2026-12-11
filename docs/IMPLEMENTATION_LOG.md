@@ -33,3 +33,7 @@
 **Remaining limitations**
 - CI result on GitHub is checked after the push
 - No LICENSE file until the owner chooses one
+
+**Commit:** `99169441e6140e3a8c35f1feb43673de8976680a`
+
+**Push verified:** `git ls-remote origin refs/heads/main` returned the same hash.

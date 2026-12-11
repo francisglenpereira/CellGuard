@@ -2,7 +2,7 @@
 
 | # | Feature | Status | Commit |
 |---|---|---|---|
-| F0 | Repository setup | VERIFIED |  |
+| F0 | Repository setup | PUSHED | 99169441e6 |
 | F1 | Table model and CSV parser | NOT STARTED |  |
 | F2 | Validation | NOT STARTED |  |
 | F3 | Constraint builder and brute-force oracle | NOT STARTED |  |
