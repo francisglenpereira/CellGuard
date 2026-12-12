@@ -21,6 +21,17 @@ arithmetic, and suggests what else to hide.
 - Exports a protected CSV (no hidden values), findings CSV, HTML report and a re-checkable proof
   bundle.
 
+## Learn it
+
+- [User manual](docs/USER_MANUAL.md) ([HTML](docs/USER_MANUAL.html)): every screen and button, step-by-step
+  workflows and troubleshooting, with screenshots.
+- [Interview preparation guide](docs/INTERVIEW_PREPARATION_GUIDE.md)
+  ([HTML](docs/INTERVIEW_PREPARATION_GUIDE.html)): architecture, code, mathematics and a question bank.
+- [Practice website](docs/interview-prep/index.html): searchable questions with hidden answers,
+  bookmarks and progress. No server needed.
+
+GitHub shows HTML files as source. Clone or download the repository and open them in a browser.
+
 ## Run it
 
 With Docker:

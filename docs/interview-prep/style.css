@@ -1,0 +1,59 @@
+:root {
+  --ink: #122b33; --soft: #4d6a73; --petrol: #113b48; --teal: #0a6470; --desk: #dde6e9;
+  --line: #c9d5d9; --wash: #f1f6f6; --done: #2e6b3f; --mark: #8a5a00;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.55 "Source Sans 3", system-ui, "Segoe UI", sans-serif; overflow-wrap: break-word; }
+header { background: var(--petrol); color: #fff; padding: .9rem 1rem; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; }
+h1 { font: 600 1.25rem "Source Serif 4", Georgia, serif; margin: 0; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: center; }
+nav button, nav a { background: none; border: 0; border-bottom: 3px solid transparent; color: #fff; font: inherit; padding: .2rem 0; cursor: pointer; text-decoration: none; }
+nav button[aria-current] { border-bottom-color: #7fd0d8; font-weight: 700; }
+.progress { margin: 0 0 0 auto; }
+progress { width: 8rem; vertical-align: middle; accent-color: #7fd0d8; }
+main { max-width: 56rem; margin: 1.25rem auto; padding: 0 1rem 3rem; }
+.controls { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 1rem; display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: end; }
+.controls label { display: flex; flex-direction: column; font-size: .92rem; color: var(--soft); }
+.controls .search { flex: 1 1 14rem; }
+.controls fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: .75rem; flex-wrap: wrap; }
+.controls legend { font-size: .92rem; color: var(--soft); padding: 0; }
+.controls fieldset label, .controls .check { flex-direction: row; gap: .35rem; align-items: center; color: var(--ink); min-height: 2.3rem; }
+input[type=search], select { font: inherit; color: var(--ink); padding: .35rem .5rem; border: 1px solid #8aa2aa; border-radius: 4px; background: #fff; max-width: 100%; }
+button { font: inherit; }
+.controls button, .marks button, .reveal { border: 1px solid var(--teal); background: #fff; color: var(--teal); border-radius: 4px; padding: .35rem .8rem; cursor: pointer; }
+.marks button[aria-pressed=true] { background: var(--teal); color: #fff; }
+.reveal { background: var(--teal); color: #fff; margin: .75rem 0; }
+:focus-visible { outline: 3px solid #d98a00; outline-offset: 2px; }
+.keys { color: var(--soft); font-size: .9rem; }
+kbd { border: 1px solid #8aa2aa; border-bottom-width: 2px; border-radius: 3px; padding: 0 .3rem; background: #fff; font-size: .85em; }
+article { background: #fff; border: 1px solid var(--line); border-left-width: 4px; border-radius: 4px; margin: .6rem 0; padding: .6rem 1rem; scroll-margin-top: .5rem; }
+article.bookmarked { border-left-color: var(--mark); }
+article.understood { border-left-color: var(--done); }
+article h2 { margin: 0; font-size: 1.05rem; }
+.question-title { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0; font: 600 1.08rem/1.4 "Source Serif 4", Georgia, serif; color: var(--petrol); cursor: pointer; }
+.meta { margin: .1rem 0 0; color: var(--soft); font-size: .88rem; }
+article.understood .meta::after { content: ", understood"; color: var(--done); }
+article.bookmarked .meta::before { content: "Bookmarked. "; color: var(--mark); }
+.answer { border-top: 1px solid var(--line); margin-top: .6rem; }
+.answer h3 { font-size: .9rem; color: var(--soft); margin: .9rem 0 .15rem; }
+.answer p { margin: 0; max-width: 44rem; }
+.short-only .full { display: none; }
+.followup { font-weight: 600; }
+.answer .refs { margin-top: .9rem; font-size: .92rem; }
+a { color: var(--teal); }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .88em; background: var(--wash); padding: 0 .2em; border-radius: 3px; }
+.marks { display: flex; gap: .5rem; margin-top: .9rem; }
+#diagrams figure { background: #fff; border: 1px solid var(--line); border-radius: 6px; margin: 0 0 1rem; padding: 1rem; }
+#diagrams figcaption { font: 600 1.05rem "Source Serif 4", Georgia, serif; color: var(--petrol); margin-bottom: .5rem; }
+.drawing { overflow-x: auto; }
+.drawing svg { max-width: 100%; height: auto; }
+@media (max-width: 40rem) {
+  .progress { margin-left: 0; }
+  .keys { display: none; }
+  .controls label { flex: 1 1 8rem; }
+}
+@media print {
+  header, .controls, .keys, .marks, .reveal { display: none; }
+  body { background: #fff; }
+}

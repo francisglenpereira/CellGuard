@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CellGuard interview practice</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CellGuard interview practice</h1>
+    <nav aria-label="Sections">
+      <button type="button" data-view="questions" aria-current="page">Questions</button>
+      <button type="button" data-view="diagrams">Diagrams</button>
+      <a href="../INTERVIEW_PREPARATION_GUIDE.html">Study guide</a>
+      <a href="../USER_MANUAL.html">User manual</a>
+    </nav>
+    <p class="progress"><span data-testid="progress"></span> <progress id="bar" aria-label="Questions understood"></progress></p>
+  </header>
+
+  <main>
+    <section id="questions">
+      <div class="controls">
+        <label class="search">Search questions <input id="search" type="search" autocomplete="off"></label>
+        <label>Category <select id="category"><option value="">All categories</option></select></label>
+        <label>Level
+          <select id="level">
+            <option value="">All levels</option><option value="easy">Easy</option>
+            <option value="medium">Medium</option><option value="hard">Hard</option>
+          </select>
+        </label>
+        <label>Show
+          <select id="show">
+            <option value="all">Everything</option><option value="bookmarked">Bookmarked</option>
+            <option value="todo">Not yet understood</option>
+          </select>
+        </label>
+        <fieldset>
+          <legend>Answers</legend>
+          <label><input type="radio" name="depth" value="full" checked> Full answers</label>
+          <label><input type="radio" name="depth" value="short"> Short answers</label>
+        </fieldset>
+        <label class="check"><input type="checkbox" id="practice"> Practice mode</label>
+        <button type="button" id="random">Random question</button>
+        <button type="button" id="reset">Reset progress</button>
+      </div>
+      <p class="keys">Keys: <kbd>/</kbd> search, <kbd>j</kbd> next, <kbd>k</kbd> previous, <kbd>Enter</kbd> open,
+        <kbd>b</kbd> bookmark, <kbd>u</kbd> understood, <kbd>r</kbd> random.</p>
+      <p data-testid="count" role="status"></p>
+      <p id="none" hidden>No question matches.</p>
+      <div id="list"></div>
+    </section>
+    <section id="diagrams" hidden></section>
+    <noscript>This page needs JavaScript. The same questions are in the
+      <a href="../INTERVIEW_PREPARATION_GUIDE.html">study guide</a>.</noscript>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
