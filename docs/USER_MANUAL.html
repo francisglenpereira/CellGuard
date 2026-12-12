@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CellGuard User Manual</title>
+<style>
+:root{--ink:#122b33;--soft:#4d6a73;--petrol:#113b48;--teal:#0a6470;--desk:#dde6e9;--line:#c9d5d9;--wash:#f1f6f6;--note:#f6f1e2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.6 "Source Sans 3",system-ui,"Segoe UI",sans-serif}
+header{background:var(--petrol);color:#fff;padding:.7rem 1rem;display:flex;gap:1.2rem;flex-wrap:wrap;align-items:baseline}
+header strong{font:600 1.2rem "Source Serif 4",Georgia,serif}
+header a{color:#fff}
+.page{display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.5rem;max-width:84rem;margin:1.5rem auto;padding:0 1rem}
+nav.contents{position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow:auto;font-size:.92rem}
+nav.contents a{display:block;color:var(--ink);text-decoration:none;padding:.12rem 0}
+nav.contents a.l3{padding-left:1rem;color:var(--soft)}
+nav.contents a:hover{color:var(--teal);text-decoration:underline}
+main{background:#fff;border:1px solid var(--line);border-radius:6px;padding:2rem 2.4rem;min-width:0;overflow-wrap:break-word}
+h1,h2,h3,h4{font-family:"Source Serif 4",Georgia,serif;line-height:1.25;color:var(--petrol)}
+h1{font-size:2rem;margin-top:0}h2{margin-top:2.6rem;border-bottom:2px solid var(--line);padding-bottom:.3rem}
+h3{margin-top:1.9rem}h4{margin-top:1.6rem}
+p,li{max-width:46rem}
+a{color:var(--teal)}
+.scroll{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.35rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--wash)}th.right,td.right{text-align:right}
+blockquote{margin:1.2rem 0;padding:.6rem 1rem;border-left:4px solid var(--teal);background:var(--note)}
+blockquote p{margin:.3rem 0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--wash);padding:0 .2em;border-radius:3px}
+pre{background:#10242b;color:#e8f1f2;padding:1rem;border-radius:5px;overflow-x:auto;font-size:.88rem;line-height:1.45}
+pre code{background:none;padding:0;color:inherit}
+img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+figure.diagram{margin:1.2rem 0;overflow-x:auto}figure.diagram svg{max-width:100%;height:auto}
+.equation{display:block;margin:1rem 0;overflow-x:auto;overflow-y:hidden}
+@media (max-width:60rem){.page{display:block}nav.contents{position:static;max-height:14rem;margin-bottom:1rem;background:#fff;border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem}main{padding:1.2rem 1rem}}
+@media print{body{background:#fff;font-size:11pt}header,nav.contents{display:none}.page{display:block;margin:0;max-width:none;padding:0}main{border:0;padding:0}h2,h3,h4{break-after:avoid}table,img,figure,pre,blockquote{break-inside:avoid}a{color:var(--ink)}pre{background:#f4f4f4;color:#000;white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header><strong>CellGuard</strong><a href="USER_MANUAL.html">User manual</a><a href="INTERVIEW_PREPARATION_GUIDE.html">Interview guide</a><a href="interview-prep/index.html">Practice questions</a></header>
+<div class="page">
+<nav class="contents" aria-label="Contents"><a class="l2" href="#1-what-cellguard-is">1. What CellGuard is</a><a class="l3" href="#11-the-problem">1.1 The problem</a><a class="l3" href="#12-words-used-in-this-manual">1.2 Words used in this manual</a><a class="l3" href="#13-what-an-attacker-can-reconstruct">1.3 What an attacker can reconstruct</a><a class="l3" href="#14-who-should-use-it">1.4 Who should use it</a><a class="l3" href="#15-what-it-guarantees-and-what-it-does-not">1.5 What it guarantees, and what it does not</a><a class="l2" href="#2-starting-the-application">2. Starting the application</a><a class="l2" href="#3-the-screens">3. The screens</a><a class="l3" href="#31-home">3.1 Home</a><a class="l3" href="#32-new-audit">3.2 New audit</a><a class="l3" href="#33-table">3.3 Table</a><a class="l3" href="#34-protection">3.4 Protection</a><a class="l3" href="#35-results">3.5 Results</a><a class="l2" href="#4-button-reference">4. Button reference</a><a class="l2" href="#5-workflows">5. Workflows</a><a class="l3" href="#workflow-a-your-first-audit">Workflow A: your first audit</a><a class="l3" href="#workflow-b-upload-a-csv-file">Workflow B: upload a CSV file</a><a class="l3" href="#workflow-c-use-the-sample-data">Workflow C: use the sample data</a><a class="l3" href="#workflow-d-create-an-audit-of-your-own">Workflow D: create an audit of your own</a><a class="l3" href="#workflow-e-what-happens-when-you-run-an-audit">Workflow E: what happens when you run an audit</a><a class="l3" href="#workflow-f-read-the-results">Workflow F: read the results</a><a class="l3" href="#workflow-g-read-the-graph">Workflow G: read the graph</a><a class="l3" href="#workflow-h-repair-a-disclosure">Workflow H: repair a disclosure</a><a class="l3" href="#workflow-i-export">Workflow I: export</a><a class="l3" href="#workflow-j-verify-a-proof-bundle">Workflow J: verify a proof bundle</a><a class="l2" href="#6-where-your-data-goes">6. Where your data goes</a><a class="l2" href="#7-practical-example-the-44-reference-table">7. Practical example: the 4×4 reference table</a><a class="l2" href="#8-the-clinic-example-preparing-a-publication">8. The clinic example: preparing a publication</a><a class="l2" href="#9-troubleshooting">9. Troubleshooting</a></nav>
+<main><h1 id="cellguard-user-manual">CellGuard User Manual</h1>
+<p>How to use CellGuard, from the first click to a verified proof bundle. No mathematics or
+programming background is needed. Screenshots are from the running application, using the sample
+data that ships with it.</p>
+<p>Related: <a href="https://github.com/francisglenpereira/CellGuard/blob/main/docs/INSTALLATION.md">Installation</a> · <a href="https://github.com/francisglenpereira/CellGuard/blob/main/docs/KNOWN_LIMITATIONS.md">Known limitations</a> ·
+<a href="INTERVIEW_PREPARATION_GUIDE.html">Interview preparation guide</a></p>
+<h2 id="1-what-cellguard-is">1. What CellGuard is</h2>
+<h3 id="11-the-problem">1.1 The problem</h3>
+<p>Organisations publish tables of counts: patients by age and department, students by school and
+result. A very small count can point to a real person, so publishers often replace it with <code>S</code>
+(&quot;suppressed&quot;) while still printing the row and column totals.</p>
+<p>The totals are arithmetic clues. If a row has one hidden cell, anyone can subtract the printed
+cells from the printed total and get the hidden number back:</p>
+<div class="scroll"><table><thead><tr><th></th><th class="right">North</th><th class="right">South</th><th class="right">Total</th></tr></thead><tbody><tr><td>Staff</td><td class="right">6</td><td class="right">7</td><td class="right">13</td></tr><tr><td>Students</td><td class="right">8</td><td class="right"><strong>S</strong></td><td class="right">17</td></tr><tr><td>Total</td><td class="right">14</td><td class="right">16</td><td class="right">30</td></tr></tbody></table></div>
+<p><code>S</code> is <code>17 − 8 = 9</code>. It was never really hidden.</p>
+<p>With several hidden cells the leak is harder to see, but it can still be there. This is why
+checking by eye is not enough.</p>
+<h3 id="12-words-used-in-this-manual">1.2 Words used in this manual</h3>
+<div class="scroll"><table><thead><tr><th>Term</th><th>Meaning</th></tr></thead><tbody><tr><td>Hidden or suppressed cell</td><td>A cell whose value is not printed (<code>S</code>).</td></tr><tr><td>Primary suppression</td><td>Hiding a cell because its own value is sensitive (for example, a count of 1 to 4).</td></tr><tr><td>Complementary (secondary) suppression</td><td>Hiding extra, harmless cells so that the sensitive ones cannot be calculated.</td></tr><tr><td>Lower and upper bound</td><td>The smallest and largest value a hidden cell could have while every printed figure stays true.</td></tr><tr><td>Disclosure</td><td>The bounds are so tight that a reader learns the value, exactly or nearly.</td></tr><tr><td>Certificate</td><td>The arithmetic that proves a bound cannot be beaten.</td></tr><tr><td>Witness, or example table</td><td>A complete filling of the hidden cells that shows the bound really can be reached.</td></tr><tr><td>Attacker</td><td>Anyone who reads the published table and tries to work out the hidden values.</td></tr></tbody></table></div>
+<h3 id="13-what-an-attacker-can-reconstruct">1.3 What an attacker can reconstruct</h3>
+<p>An attacker who knows only the printed figures, and that counts are whole numbers of zero or more,
+can work out for every hidden cell a range <code>lowest to highest</code>. When lowest equals highest, the
+value is known exactly. CellGuard computes exactly this range for every hidden cell, and proves it.</p>
+<h3 id="14-who-should-use-it">1.4 Who should use it</h3>
+<p>Anyone about to publish a two-way count table with totals, or checking one that is already public:
+data and statistics staff, researchers preparing tables for a report, and students learning about
+statistical disclosure control.</p>
+<h3 id="15-what-it-guarantees-and-what-it-does-not">1.5 What it guarantees, and what it does not</h3>
+<div class="scroll"><table><thead><tr><th>It does</th><th>It does not</th></tr></thead><tbody><tr><td>Give the true range of every hidden cell under the stated assumptions, with a proof checked in exact arithmetic.</td><td>Promise anonymity or privacy.</td></tr><tr><td>Mark a cell <strong>Unverified</strong> rather than guess when a proof is missing.</td><td>Know what else the reader knows: other releases, news, personal knowledge.</td></tr><tr><td>Suggest extra cells to hide and show the effect.</td><td>Promise that the suggestion is the smallest possible.</td></tr><tr><td>Work on two-way tables with every row, column and grand total printed.</td><td>Handle three-way or linked tables, or tables with missing totals.</td></tr></tbody></table></div>
+<p>&quot;No disclosure detected&quot; means <em>none under this model</em>. It is not the same as &quot;safe&quot;.</p>
+<h2 id="2-starting-the-application">2. Starting the application</h2>
+<p>CellGuard runs on your own computer. It is not hosted online at the moment.</p>
+<p>With Docker:</p>
+<pre><code>docker build -t cellguard .
+docker run --rm -p 8000:8000 cellguard</code></pre>
+<p>Without Docker, follow <a href="https://github.com/francisglenpereira/CellGuard/blob/main/docs/INSTALLATION.md">INSTALLATION.md</a>, then run <code>python -m cellguard</code>.</p>
+<p>Open <code>http://localhost:8000</code>. The tables you enter are sent to the CellGuard server on your
+computer, processed in memory and not written to disk.</p>
+<h2 id="3-the-screens">3. The screens</h2>
+<p>The top bar is on every screen. <strong>CellGuard</strong> (the name) returns to the home screen. After the home
+screen, three steps appear: <strong>1. Table</strong>, <strong>2. Protection</strong>, <strong>3. Results</strong>. You can click an
+earlier step to go back. Later steps are greyed out until you reach them with the button at the
+bottom of the page.</p>
+<blockquote>
+<p><strong>Important.</strong> The application has no page addresses of its own. Refreshing the page or using the
+browser&#39;s Back button leaves your work. See <a href="#31-home">section 3.1</a> for &quot;Recent audits&quot;.</p>
+</blockquote>
+<p>A yellow line reading <em>&quot;Public demo. Use sample or synthetic data only.&quot;</em> appears only when the
+server was started in demo mode.</p>
+<h3 id="31-home">3.1 Home</h3>
+<p><img src="images/manual/01-home.png" alt="Home screen with sample projects, the worked example and recent audits"></p>
+<p><strong>What you see:</strong> a headline, the <strong>New audit</strong> button, three sample projects, a small worked
+example (the red <code>3</code> can be recovered from the totals), a <strong>Recent audits</strong> section and two short
+notes on how the tool works and what it does not guarantee.</p>
+<div class="scroll"><table><thead><tr><th>Control</th><th>What happens</th></tr></thead><tbody><tr><td><strong>New audit</strong></td><td>Opens an empty audit. Anything you were editing is discarded.</td></tr><tr><td><strong>4×4 reference table</strong></td><td>Loads a published table with 9 hidden cells that looks safe and is not.</td></tr><tr><td><strong>Clinic visits (full counts)</strong></td><td>Loads complete counts so you can practise choosing what to hide.</td></tr><tr><td><strong>One hidden cell</strong></td><td>Loads the smallest possible leak: a single blank.</td></tr><tr><td><strong>Remember audits in this browser</strong> (off by default)</td><td>After each completed audit, stores its name and date in this browser, at most 10. Unticking deletes the list.</td></tr><tr><td><strong>Keep the table too, so it can be reopened</strong> (shown only when the first box is ticked)</td><td>Also stores the whole table, <strong>including full counts</strong>, in this browser. Do not tick it on a shared computer.</td></tr><tr><td><strong>Open <em>name</em></strong> (only for entries saved with the table)</td><td>Reopens that audit on the Table screen.</td></tr><tr><td><strong>Delete <em>name</em></strong></td><td>Removes that entry.</td></tr></tbody></table></div>
+<p>Two audits with the same name share one entry; the newer replaces the older.</p>
+<p><img src="images/manual/20-home-recent.png" alt="Home screen after audits have been remembered"></p>
+<p><strong>Possible errors:</strong> <em>&quot;The CellGuard server could not be reached.&quot;</em> The page loaded but the server
+is not answering. See <a href="#9-troubleshooting">troubleshooting</a>.</p>
+<h3 id="32-new-audit">3.2 New audit</h3>
+<p><img src="images/manual/02-new-audit.png" alt="New audit form"></p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Audit name</strong></td><td>Required, up to 100 characters. Used in the report and the proof bundle.</td></tr><tr><td><strong>Description (optional)</strong></td><td>Up to 2,000 characters. Appears in the HTML report.</td></tr><tr><td><strong>Prepare to publish</strong></td><td>You have every real count and want to decide what to hide.</td></tr><tr><td><strong>Check an already-published table</strong> (selected by default)</td><td>Some cells are already <code>S</code> and you do not know their values.</td></tr><tr><td><strong>Continue</strong></td><td>Goes to the Table screen. Pressing Enter in the name field does the same.</td></tr></tbody></table></div>
+<p>The choice changes two later things: what you can click on the Protection screen, and whether the
+<strong>Fill totals from cells</strong> button appears.</p>
+<p>If <strong>Continue</strong> is pressed with an empty name, your browser shows its own &quot;fill out this field&quot;
+message.</p>
+<h3 id="33-table">3.3 Table</h3>
+<p><img src="images/manual/03-table-empty.png" alt="Empty 3 by 3 table editor"></p>
+<p>Type a whole number of 0 or more for a printed count, or <code>S</code> (either case) for a hidden one. Blank
+cells are never treated as zero. Every label, cell and total is editable.</p>
+<div class="scroll"><table><thead><tr><th>Control</th><th>What happens</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Upload CSV</strong></td><td>Replaces the whole table with the file&#39;s contents.</td><td>Format in <a href="#workflow-b-upload-a-csv-file">Workflow B</a>. Clears sensitive marks.</td></tr><tr><td><strong>Download CSV template</strong></td><td>Saves <code>cellguard_template.csv</code>, a small valid example.</td><td></td></tr><tr><td><strong>Add row</strong> / <strong>Add column</strong></td><td>Appends an empty line named <code>Row n</code> or <code>Column n</code>.</td><td>Stops silently at the server&#39;s limit (50 by default).</td></tr><tr><td><strong>Remove last row</strong> / <strong>Remove last column</strong></td><td>Deletes the last one <strong>and its values</strong>.</td><td>Stops silently at 1. There is no undo.</td></tr><tr><td><strong>Fill totals from cells</strong> (Prepare mode only)</td><td>Computes all totals and the grand total.</td><td>Does nothing unless every cell is a number: a blank or an <code>S</code> stops it.</td></tr><tr><td>Label, cell and total boxes</td><td>Type to edit. Use Tab and Shift+Tab to move.</td><td>Arrow keys move inside the text, not between cells.</td></tr><tr><td><strong>Validate</strong></td><td>Checks the figures. Shows <em>&quot;The figures are consistent.&quot;</em> or a list of problems.</td><td></td></tr><tr><td><strong>Continue</strong></td><td>Validates, and moves on only if there are no problems.</td><td></td></tr></tbody></table></div>
+<p>Editing any figure clears repair suggestions you had accepted or rejected.</p>
+<p>Problems are listed under the table (the first 12), and the affected boxes are outlined:</p>
+<p><img src="images/manual/04-csv-errors.png" alt="Upload errors with the row and column of each problem"></p>
+<p><img src="images/manual/05-total-errors.png" alt="Totals that do not add up"></p>
+<h3 id="34-protection">3.4 Protection</h3>
+<p>In <strong>Prepare</strong> mode every cell is a button. In <strong>Check</strong> mode only the <code>S</code> cells are.</p>
+<p><img src="images/manual/21-protection-prepare.png" alt="Protection screen in prepare mode after applying the rule"></p>
+<p><img src="images/manual/07-protection-check.png" alt="Protection screen in check mode"></p>
+<div class="scroll"><table><thead><tr><th>Control</th><th>Meaning</th></tr></thead><tbody><tr><td>Click a cell</td><td>Marks it <strong>sensitive</strong> (primary suppression). Click again to unmark. Tab, then Enter or Space, works too.</td></tr><tr><td><strong>Hide counts from 1 to</strong> (Prepare mode, default 4)</td><td>The threshold used by the rule below.</td></tr><tr><td><strong>Also hide zeros</strong> (Prepare mode)</td><td>Includes zero counts in the rule.</td></tr><tr><td><strong>Apply rule</strong> (Prepare mode)</td><td>Marks every cell from 1 (or 0) to the threshold. It <strong>replaces</strong> your current marks.</td></tr><tr><td><strong>Smallest acceptable uncertainty</strong> (default 5)</td><td>A sensitive cell is safe enough only if <em>highest − lowest</em> is at least this.</td></tr><tr><td><strong>Suppression threshold</strong> (Check mode, default 4)</td><td>The small-count limit the publisher used.</td></tr><tr><td><strong>They are at most k</strong></td><td>Assume the attacker knows each cell <strong>you marked</strong> is at most the threshold.</td></tr><tr><td><strong>They are at least 1</strong></td><td>Assume the attacker knows zeros are never hidden, for cells you marked.</td></tr><tr><td><strong>Run audit</strong></td><td>Validates the assumptions and starts the audit. Greyed out until at least one cell is hidden.</td></tr></tbody></table></div>
+<p>Notes:</p>
+<ul>
+<li>In Check mode, if you mark no cell, <strong>every hidden cell counts as sensitive</strong>.</li>
+<li>The two &quot;attacker knows&quot; boxes only affect cells you marked. With no marks they have no effect.</li>
+<li>The number boxes accept 1 or more. They cannot be left empty: select the number and type over it.</li>
+<li>Ticking an attacker assumption makes bounds tighter, so more cells may be reported as disclosed.</li>
+</ul>
+<p><strong>Possible errors:</strong> <em>&quot;Row 1, column 1 is above the threshold, so &#39;primary cells are small&#39; would be
+false.&quot;</em>; <em>&quot;… is zero, so &#39;primary cells are at least 1&#39; would be false.&quot;</em>; <em>&quot;No table of whole
+numbers matches these totals and assumptions.&quot;</em></p>
+<h3 id="35-results">3.5 Results</h3>
+<p>The audit starts as soon as this screen opens.</p>
+<p><img src="images/manual/08-results.png" alt="Results with one exactly disclosed cell"></p>
+<p><strong>While running:</strong> <em>&quot;Checking N of M hidden cells&quot;</em>, a progress bar and a <strong>Cancel</strong> button. Cells
+appear as they are finished.</p>
+<p><strong>When finished:</strong> <em>&quot;All M hidden cells checked.&quot;</em> and a summary of how many cells are exact,
+narrow, with no disclosure detected, or unverified.</p>
+<p><strong>If stopped:</strong> <em>&quot;The audit … did not finish. Cells without a result are unverified; nothing here
+is a pass for them.&quot;</em> with <strong>Run again</strong>. A server error is shown with the same button.</p>
+<div class="scroll"><table><thead><tr><th>Control</th><th>What happens</th></tr></thead><tbody><tr><td><strong>Cancel</strong></td><td>Stops the calculation on the server.</td></tr><tr><td><strong>Run again</strong></td><td>Restarts the audit.</td></tr><tr><td><strong>Table</strong> / <strong>Graph</strong> / <strong>Repair</strong> / <strong>Export</strong></td><td>Switch views. Table is selected first.</td></tr><tr><td><strong>Highlight exposed cells only</strong> (Table view)</td><td>Fades every cell that is not an exposed sensitive cell.</td></tr><tr><td>Click a hidden cell or a graph line</td><td>Opens its detail panel.</td></tr></tbody></table></div>
+<h4 id="the-detail-panel">The detail panel</h4>
+<p><img src="images/manual/09-cell-detail.png" alt="Detail panel for the disclosed cell"></p>
+<p>It shows the cell&#39;s name, its status, <strong>Possible values</strong>, whether the certificate was verified,
+notes (<em>&quot;A reader can tell this count is at most 4&quot;</em>, or that the cell is a bridge) and the
+arithmetic that fixes each bound.</p>
+<div class="scroll"><table><thead><tr><th>Button</th><th>Shows</th></tr></thead><tbody><tr><td><strong>Show equations</strong></td><td>One equation per row and column that has hidden cells.</td></tr><tr><td><strong>Show certificate</strong></td><td>The number each equation is multiplied by to prove the bounds.</td></tr><tr><td><strong>Show example tables</strong> (only when verified)</td><td>Two complete tables, one with the cell at its lowest and one at its highest.</td></tr><tr><td><strong>Download proof</strong> (only when verified)</td><td>Saves <code>proof_bundle.json</code> for the <strong>whole audit</strong>, not just this cell.</td></tr></tbody></table></div>
+<p>Each &quot;Show&quot; button becomes &quot;Hide&quot; once open.</p>
+<p><img src="images/manual/10-proof-expanded.png" alt="Equations, certificate and example tables opened"></p>
+<h2 id="4-button-reference">4. Button reference</h2>
+<div class="scroll"><table><thead><tr><th>Button or control</th><th>Location</th><th>Purpose</th><th>What you do</th><th>Expected result</th></tr></thead><tbody><tr><td>CellGuard</td><td>Top bar</td><td>Go home</td><td>Click</td><td>Home screen</td></tr><tr><td>1. Table / 2. Protection / 3. Results</td><td>Top bar</td><td>Go back to a step</td><td>Click an earlier step</td><td>That screen opens</td></tr><tr><td>New audit</td><td>Home</td><td>Start fresh</td><td>Click</td><td>New audit form</td></tr><tr><td>4×4 reference table</td><td>Home</td><td>Load sample</td><td>Click</td><td>Table screen, check mode</td></tr><tr><td>Clinic visits (full counts)</td><td>Home</td><td>Load sample</td><td>Click</td><td>Table screen, prepare mode</td></tr><tr><td>One hidden cell</td><td>Home</td><td>Load sample</td><td>Click</td><td>Table screen, check mode</td></tr><tr><td>Remember audits in this browser</td><td>Home</td><td>Keep a list</td><td>Tick</td><td>Names and dates stored locally</td></tr><tr><td>Keep the table too</td><td>Home</td><td>Allow reopening</td><td>Tick</td><td>Full table stored locally</td></tr><tr><td>Open / Delete</td><td>Home, Recent audits</td><td>Reopen or remove</td><td>Click</td><td>Table screen, or entry removed</td></tr><tr><td>Continue</td><td>New audit</td><td>Next step</td><td>Click or Enter</td><td>Table screen</td></tr><tr><td>Upload CSV</td><td>Table</td><td>Load a file</td><td>Pick a <code>.csv</code></td><td>Table filled, or errors listed</td></tr><tr><td>Download CSV template</td><td>Table</td><td>Get an example</td><td>Click</td><td><code>cellguard_template.csv</code> saved</td></tr><tr><td>Add row / Add column</td><td>Table</td><td>Grow</td><td>Click</td><td>New empty line</td></tr><tr><td>Remove last row / column</td><td>Table</td><td>Shrink</td><td>Click</td><td>Last line removed</td></tr><tr><td>Fill totals from cells</td><td>Table (prepare)</td><td>Compute totals</td><td>Click</td><td>Totals filled</td></tr><tr><td>Validate</td><td>Table</td><td>Check figures</td><td>Click</td><td>Confirmation or errors</td></tr><tr><td>Continue</td><td>Table</td><td>Next step</td><td>Click</td><td>Protection screen if valid</td></tr><tr><td>Hidden or count cell</td><td>Protection</td><td>Mark sensitive</td><td>Click</td><td>&quot;sensitive&quot; badge toggles</td></tr><tr><td>Apply rule</td><td>Protection (prepare)</td><td>Mark small counts</td><td>Click</td><td>Matching cells marked</td></tr><tr><td>Run audit</td><td>Protection</td><td>Audit</td><td>Click</td><td>Results screen</td></tr><tr><td>Cancel</td><td>Results, while running</td><td>Stop</td><td>Click</td><td>Audit cancelled</td></tr><tr><td>Run again</td><td>Results, after a stop or error</td><td>Retry</td><td>Click</td><td>Audit restarts</td></tr><tr><td>Table / Graph / Repair / Export</td><td>Results</td><td>Change view</td><td>Click</td><td>View changes</td></tr><tr><td>Highlight exposed cells only</td><td>Results, Table</td><td>Focus</td><td>Tick</td><td>Other cells fade</td></tr><tr><td>Result cell or graph line</td><td>Results</td><td>Inspect</td><td>Click, or Tab + Enter</td><td>Detail panel</td></tr><tr><td>Show/Hide equations, certificate, example tables</td><td>Detail panel</td><td>Read the proof</td><td>Click</td><td>Section opens or closes</td></tr><tr><td>Download proof</td><td>Detail panel</td><td>Save the proof</td><td>Click</td><td><code>proof_bundle.json</code></td></tr><tr><td>Suggest cells to hide</td><td>Repair</td><td>Find a fix</td><td>Click</td><td>A suggestion, or why there is none</td></tr><tr><td>Accept</td><td>Repair</td><td>Apply it</td><td>Click</td><td>Cells marked &quot;added&quot;; re-audit needed</td></tr><tr><td>Reject and suggest another</td><td>Repair</td><td>Refuse it</td><td>Click</td><td>Those cells stay published; new search</td></tr><tr><td>Clear rejections</td><td>Repair</td><td>Forget refusals</td><td>Click</td><td>They may be suggested again</td></tr><tr><td>Undo</td><td>Repair</td><td>Reverse last accept</td><td>Click</td><td>Previous set restored</td></tr><tr><td>Re-audit</td><td>Repair</td><td>Check the change</td><td>Click</td><td>New results</td></tr><tr><td>Protected table (CSV)</td><td>Export</td><td>Publishable file</td><td>Click</td><td><code>protected_table.csv</code></td></tr><tr><td>Findings (CSV)</td><td>Export</td><td>Internal list</td><td>Click</td><td><code>findings.csv</code></td></tr><tr><td>Audit report (HTML)</td><td>Export</td><td>Internal report</td><td>Click</td><td><code>audit_report.html</code></td></tr><tr><td>Proof bundle (JSON)</td><td>Export</td><td>Re-checkable proof</td><td>Click</td><td><code>proof_bundle.json</code></td></tr><tr><td>Choose a bundle file</td><td>Export</td><td>Re-verify</td><td>Pick a <code>.json</code></td><td>&quot;Valid&quot; or a list of problems</td></tr></tbody></table></div>
+<p>There are no custom keyboard shortcuts. Standard Tab, Shift+Tab, Enter and Space work.</p>
+<h2 id="5-workflows">5. Workflows</h2>
+<h3 id="workflow-a-your-first-audit">Workflow A: your first audit</h3>
+<ol>
+<li>Open <code>http://localhost:8000</code>.</li>
+<li>Click <strong>4×4 reference table</strong>. The Table screen opens with the figures filled in.</li>
+<li>Click <strong>Continue</strong>.</li>
+<li>Leave the settings as they are and click <strong>Run audit</strong>.</li>
+<li>Read the summary: <em>1 exact disclosure</em>.</li>
+<li>Click the red cell <strong>R1, C3</strong> and read <em>&quot;(17 + 14) − (13 + 15) = 3&quot;</em>.</li>
+</ol>
+<p>You have found a value the publisher thought was hidden.</p>
+<h3 id="workflow-b-upload-a-csv-file">Workflow B: upload a CSV file</h3>
+<p>Copy this into a file called <code>my_table.csv</code>:</p>
+<pre><code>Row,Morning,Afternoon,Evening,Total
+Ward A,S,12,S,25
+Ward B,S,9,S,24
+Ward C,7,14,10,31
+Total,19,35,26,80</code></pre>
+<p>Format rules:</p>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Detail</th></tr></thead><tbody><tr><td>First line</td><td>A heading for the row labels (any text), one name per column, then <code>Total</code>.</td></tr><tr><td>Middle lines</td><td>A row label, the cells, then the row total.</td></tr><tr><td>Last line</td><td><code>Total</code>, the column totals, then the grand total.</td></tr><tr><td>Cell values</td><td>Whole numbers from 0 to 1,000,000,000, or <code>S</code>.</td></tr><tr><td>Totals</td><td>Must be numbers. A total cannot be <code>S</code>.</td></tr><tr><td>Missing values</td><td>Empty cells and <code>NA</code> are rejected. Nothing is filled in for you.</td></tr><tr><td>Labels</td><td>Unique, not empty, at most 100 characters.</td></tr><tr><td>Size</td><td>At most 50 rows and 50 columns, and 256 KB.</td></tr><tr><td>Encoding</td><td>UTF-8 (in Excel choose &quot;CSV UTF-8&quot;).</td></tr></tbody></table></div>
+<p>Then: <strong>New audit</strong> → name it → <strong>Continue</strong> → <strong>Upload CSV</strong> → <strong>Validate</strong> → <strong>Continue</strong>.</p>
+<p>Figures are also checked for consistency: printed cells must not exceed their total, a fully
+printed line must add up exactly, and both sets of totals must add to the grand total.</p>
+<h3 id="workflow-c-use-the-sample-data">Workflow C: use the sample data</h3>
+<div class="scroll"><table><thead><tr><th>Sample</th><th>Contents</th><th>What to notice</th></tr></thead><tbody><tr><td>4×4 reference table</td><td>4 rows, 4 columns, 9 hidden cells, grand total 147</td><td>Every line has two or three blanks, yet <code>R1, C3</code> is exactly 3.</td></tr><tr><td>Clinic visits (full counts)</td><td>Age group by department, 257 visits</td><td>Three counts are 4 or less. Hiding only those leaves all three recoverable.</td></tr><tr><td>One hidden cell</td><td>2×2 with one <code>S</code></td><td>The blank is <code>17 − 8 = 9</code>.</td></tr></tbody></table></div>
+<h3 id="workflow-d-create-an-audit-of-your-own">Workflow D: create an audit of your own</h3>
+<ol>
+<li><strong>Choose the mode.</strong> Prepare if you hold the real counts; check if you only see the published table.</li>
+<li><strong>Enter the table</strong> by typing or uploading.</li>
+<li><strong>Mark the sensitive cells</strong>, or use <strong>Apply rule</strong>.</li>
+<li><strong>Set the required uncertainty.</strong> A larger number is stricter: more cells will be reported
+narrow, and repair will hide more.</li>
+<li><strong>Decide what the attacker knows.</strong> Tick <em>at most k</em> if your publication says which counts are
+suppressed (for example &quot;counts under 5 are hidden&quot;). Tick <em>at least 1</em> if you never hide zeros.
+These are realistic for most publications and can turn a wide range into a narrow one.</li>
+<li><strong>Run audit.</strong></li>
+</ol>
+<h3 id="workflow-e-what-happens-when-you-run-an-audit">Workflow E: what happens when you run an audit</h3>
+<ol>
+<li>The browser asks the server to check the figures and assumptions.</li>
+<li>The server starts a separate calculation process.</li>
+<li>For each hidden cell it finds the lowest and highest possible value.</li>
+<li>Each answer is checked in exact arithmetic with a certificate and an example table. An answer
+that fails the check is shown as <strong>Unverified</strong>.</li>
+<li>Results arrive one cell at a time, so you can watch the progress or cancel.</li>
+</ol>
+<p>The whole audit has a time limit (60 seconds by default). Cells not finished by then are
+unverified.</p>
+<h3 id="workflow-f-read-the-results">Workflow F: read the results</h3>
+<div class="scroll"><table><thead><tr><th>Status</th><th>Shown as</th><th>Meaning</th><th>What to do</th></tr></thead><tbody><tr><td>Exactly disclosed</td><td><code>!!</code>, red</td><td>Lowest equals highest. The value is known.</td><td>Repair before publishing.</td></tr><tr><td>Narrow interval</td><td><code>!</code></td><td>The range is smaller than your required uncertainty.</td><td>Usually repair.</td></tr><tr><td>No disclosure detected</td><td><code>✓</code></td><td>The range is at least your required uncertainty.</td><td>Fine under this model.</td></tr><tr><td>Unverified</td><td><code>?</code></td><td>A proof could not be completed.</td><td>Do not rely on it. Run again.</td></tr></tbody></table></div>
+<p>Only <strong>sensitive</strong> cells are highlighted red as exposed. A cell you did not mark can still be shown
+as exactly disclosed.</p>
+<p>Each detail panel gives:</p>
+<ul>
+<li><strong>Possible values:</strong> the lower and upper bound.</li>
+<li><strong>Certificate verified:</strong> the proof was checked. It is a yes or no, not a probability.</li>
+<li><strong>Why it cannot be lower / higher:</strong> which row and column remainders to add and subtract. A
+&quot;left over&quot; cell is one that does not cancel, so its own limit is used.</li>
+<li><strong>Example tables (witnesses):</strong> both extremes actually happen in tables that match every figure.</li>
+</ul>
+<p>Example for <code>R1, C1</code>: its column says <code>R1,C1 + R2,C1 = 38 − 25 = 13</code>. So <code>R1,C1</code> can be at most 13
+(when <code>R2,C1</code> is 0) and at least 0 (when <code>R2,C1</code> is 13).</p>
+<p><img src="images/manual/11-cell-range.png" alt="A cell with a range rather than a fixed value"></p>
+<p>CellGuard does not report probabilities or confidence levels. A wide range does not mean every
+value in it is equally likely.</p>
+<h3 id="workflow-g-read-the-graph">Workflow G: read the graph</h3>
+<p>Each row is a circle on the left, each column a square on the right, and each hidden cell is a line
+joining its row and column. A value can only change if other values change to keep all totals the
+same, and that needs a closed loop of lines.</p>
+<p><img src="images/manual/12-graph-loop.png" alt="Selecting a cell on a loop shows how its value can move"></p>
+<ul>
+<li><strong>Teal lines with + and −:</strong> the loop for the selected cell. Adding 1 on the <code>+</code> lines and
+taking 1 from the <code>−</code> lines keeps every total unchanged.</li>
+<li><strong>Thick red line marked &quot;bridge&quot;:</strong> a cell on no loop. It is fixed.</li>
+<li><strong>Dashed line:</strong> the cell you selected.</li>
+<li><strong>Faded circle or square:</strong> a row or column with no hidden cell.</li>
+</ul>
+<p><img src="images/manual/13-graph-bridge.png" alt="The disclosed cell is a bridge"></p>
+<p>A cell that is <em>on</em> a loop can still be fixed, when the other values are already at their limits.
+The status, not the picture, is the verdict. When lines cross, the <code>+</code>, <code>−</code> and &quot;bridge&quot; labels can
+overlap.</p>
+<h3 id="workflow-h-repair-a-disclosure">Workflow H: repair a disclosure</h3>
+<ol>
+<li><p>Open <strong>Repair</strong>. It lists the exposed sensitive cells and their ranges.</p>
+<p><img src="images/manual/14-repair.png" alt="Repair view before asking for a suggestion"></p>
+</li>
+<li><p>Click <strong>Suggest cells to hide</strong>.</p>
+</li>
+<li><p>Read the suggestion: the extra cells and their values, the loop that each step opens, and the
+ranges the exposed cells would then have.</p>
+<p><img src="images/manual/15-suggestion.png" alt="Suggestion to also hide R4, C1"></p>
+</li>
+<li><p>Choose:</p>
+<ul>
+<li><strong>Accept</strong> adds the cells. A message says to re-audit.</li>
+<li><strong>Reject and suggest another</strong> keeps those cells published and searches again.</li>
+</ul>
+<p><img src="images/manual/16-accepted-not-reaudited.png" alt="Accepted but not yet re-audited"></p>
+</li>
+<li><p>Click <strong>Re-audit</strong>. Until you do, the results shown are the old ones and export is disabled.</p>
+</li>
+<li><p>Compare in <strong>Before and after</strong>. For the sample, <code>R1, C3</code> goes from <code>3</code> to <code>0 to 16</code>, and the
+summary shows no exact disclosure.</p>
+<p><img src="images/manual/17-before-after.png" alt="Before and after table"></p>
+</li>
+<li><p><strong>Undo</strong> restores the previous set of added cells; re-audit again afterwards.</p>
+</li>
+</ol>
+<p><strong>Why a cell was suggested:</strong> it lies on the cheapest loop through the exposed cell. Cells already
+hidden cost nothing; hiding a printed cell costs its value plus one, so small counts are preferred.
+The result is a good guess, not the smallest possible set.</p>
+<p><strong>For a table that is already published,</strong> hiding more cannot take back printed figures. The
+suggestion only helps a later release whose figures differ.</p>
+<p><strong>If no repair is found:</strong> <em>&quot;Even hiding every other cell would not be enough. Consider merging
+categories.&quot;</em>, or, after rejections, that hiding everything you still allow is not enough.</p>
+<h3 id="workflow-i-export">Workflow I: export</h3>
+<p>Exports become available after a completed audit of the current set of hidden cells. The server
+recalculates the audit before writing each file.</p>
+<p><img src="images/manual/18-export.png" alt="Export view"></p>
+<div class="scroll"><table><thead><tr><th>File</th><th>Contents</th><th>Who may see it</th></tr></thead><tbody><tr><td><code>protected_table.csv</code></td><td>The table with every hidden cell as <code>S</code>, including accepted additions, in the same format as upload.</td><td>Publishable, <strong>only after the audit shows no exposed cell</strong>.</td></tr><tr><td><code>findings.csv</code></td><td><code>Row, Column, Status, Lower, Upper, Sensitive</code>, one line per hidden cell.</td><td>Internal.</td></tr><tr><td><code>audit_report.html</code></td><td>The table with ranges, the attacker assumptions, repair decisions, each finding&#39;s arithmetic and the limits. Open in a browser; print to make a PDF.</td><td>Internal.</td></tr><tr><td><code>proof_bundle.json</code></td><td>The published table, settings, every certificate multiplier and example table.</td><td>Internal.</td></tr></tbody></table></div>
+<p>Findings, report and bundle reveal derived values. An exact finding <strong>is</strong> the sensitive value.</p>
+<p>Labels that begin with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> are written with a leading apostrophe in CSV files so a
+spreadsheet will not run them as formulas.</p>
+<h3 id="workflow-j-verify-a-proof-bundle">Workflow J: verify a proof bundle</h3>
+<p><strong>In the application:</strong> Export → <strong>Choose a bundle file</strong> → pick the <code>.json</code>. You see
+<em>&quot;Valid: all N cells re-verified.&quot;</em> or <em>&quot;Not valid.&quot;</em> with the reasons.</p>
+<p><img src="images/manual/19-bundle-verified.png" alt="A bundle verified"></p>
+<p><strong>Without the web page</strong>, in a terminal where the backend is installed (see
+<a href="https://github.com/francisglenpereira/CellGuard/blob/main/docs/INSTALLATION.md">Installation</a>), from the folder that holds the bundle:</p>
+<pre><code>python -c "import json,sys; from cellguard.verify.bundle import verify_bundle; print(verify_bundle(json.load(open(sys.argv[1]))))" proof_bundle.json</code></pre>
+<p>The check uses only exact fraction arithmetic; no solver is involved.</p>
+<blockquote>
+<p>A valid bundle proves that its bounds are correct <strong>for the table inside it</strong>. Also compare that
+table with the one you actually published.</p>
+</blockquote>
+<h2 id="6-where-your-data-goes">6. Where your data goes</h2>
+<div class="scroll"><table><thead><tr><th>Data</th><th>Where</th></tr></thead><tbody><tr><td>Tables you audit</td><td>Sent to your CellGuard server, held in memory, not written to disk or logged.</td></tr><tr><td>Recent audits</td><td>Only if you opt in, in this browser&#39;s local storage.</td></tr><tr><td>Downloads</td><td>Wherever your browser saves files.</td></tr><tr><td>Third parties</td><td>None. The page loads no outside resources.</td></tr></tbody></table></div>
+<p>The server has no login. Do not expose it to a network you do not trust.</p>
+<h2 id="7-practical-example-the-44-reference-table">7. Practical example: the 4×4 reference table</h2>
+<p>This is the table used by the project&#39;s tests (<code>samples/reference_4x4.csv</code>).</p>
+<div class="scroll"><table><thead><tr><th></th><th class="right">C1</th><th class="right">C2</th><th class="right">C3</th><th class="right">C4</th><th class="right">Total</th></tr></thead><tbody><tr><td>R1</td><td class="right">S</td><td class="right">S</td><td class="right">S</td><td class="right">12</td><td class="right">29</td></tr><tr><td>R2</td><td class="right">S</td><td class="right">S</td><td class="right">11</td><td class="right">14</td><td class="right">39</td></tr><tr><td>R3</td><td class="right">15</td><td class="right">13</td><td class="right">S</td><td class="right">S</td><td class="right">39</td></tr><tr><td>R4</td><td class="right">10</td><td class="right">16</td><td class="right">S</td><td class="right">S</td><td class="right">40</td></tr><tr><td>Total</td><td class="right">38</td><td class="right">44</td><td class="right">27</td><td class="right">38</td><td class="right">147</td></tr></tbody></table></div>
+<p>Every row and column with a blank has at least two, so it looks safe.</p>
+<p><img src="images/manual/06-reference-table.png" alt="The reference table loaded and validated"></p>
+<p><strong>Step 1.</strong> Subtract the printed cells from each total.</p>
+<div class="scroll"><table><thead><tr><th>Equation</th><th class="right">Value</th></tr></thead><tbody><tr><td>R1,C1 + R1,C2 + R1,C3 (row R1)</td><td class="right">29 − 12 = 17</td></tr><tr><td>R2,C1 + R2,C2 (row R2)</td><td class="right">39 − 25 = 14</td></tr><tr><td>R1,C1 + R2,C1 (column C1)</td><td class="right">38 − 25 = 13</td></tr><tr><td>R1,C2 + R2,C2 (column C2)</td><td class="right">44 − 29 = 15</td></tr></tbody></table></div>
+<p><strong>Step 2.</strong> Add the two rows and take away the two columns. The four cells in the top-left block
+cancel, leaving only <code>R1,C3</code>:</p>
+<p><code>(17 + 14) − (13 + 15) = 3</code></p>
+<p><strong>Step 3.</strong> Run the audit. CellGuard reports:</p>
+<div class="scroll"><table><thead><tr><th>Cell</th><th>Range</th><th>Status</th></tr></thead><tbody><tr><td>R1, C1</td><td>0 to 13</td><td>No disclosure detected</td></tr><tr><td>R1, C2</td><td>1 to 14</td><td>No disclosure detected</td></tr><tr><td><strong>R1, C3</strong></td><td><strong>3</strong></td><td><strong>Exactly disclosed</strong></td></tr><tr><td>R2, C1</td><td>0 to 13</td><td>No disclosure detected</td></tr><tr><td>R2, C2</td><td>1 to 14</td><td>No disclosure detected</td></tr><tr><td>R3, C3</td><td>0 to 11</td><td>No disclosure detected</td></tr><tr><td>R3, C4</td><td>0 to 11</td><td>No disclosure detected</td></tr><tr><td>R4, C3</td><td>2 to 13</td><td>No disclosure detected</td></tr><tr><td>R4, C4</td><td>1 to 12</td><td>No disclosure detected</td></tr></tbody></table></div>
+<p>These ranges are asserted by the automated tests and agree with trying every possible whole-number
+filling.</p>
+<p><strong>Step 4.</strong> Repair suggests also hiding <code>R4, C1</code> (value 10). After accepting and re-auditing,
+<code>R1, C3</code> ranges from 0 to 16 and no cell is exactly disclosed.</p>
+<h2 id="8-the-clinic-example-preparing-a-publication">8. The clinic example: preparing a publication</h2>
+<p>Load <strong>Clinic visits</strong>, continue, click <strong>Apply rule</strong> (counts 1 to 4) and <strong>Run audit</strong>.</p>
+<p><img src="images/manual/22-clinic-results.png" alt="Each sensitive count can be recovered when only primary cells are hidden"></p>
+<p>All three hidden counts are exactly disclosed, because each is alone in its row. <strong>Repair</strong> suggests
+three more cells to hide, after which each sensitive count has a range at least 5 wide.</p>
+<h2 id="9-troubleshooting">9. Troubleshooting</h2>
+<p>&quot;Limitation&quot; marks behaviour that is a known limit of the tool rather than a fault.</p>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Likely cause</th><th>How to tell</th><th>What to do</th><th>Limitation?</th></tr></thead><tbody><tr><td>Invalid CSV</td><td>Wrong layout, <code>NA</code>, blanks, decimals, negative numbers, not UTF-8</td><td>Message names the line, row or column</td><td>Fix the named cell; keep <code>Total</code> as last column and last line; save as CSV UTF-8</td><td>No</td></tr><tr><td>&quot;The upload is too large.&quot;</td><td>CSV over 256 KB</td><td>Appears on upload</td><td>Reduce the table</td><td>Yes</td></tr><tr><td>Incorrect totals</td><td>A typing error or rounded totals</td><td>&quot;cells add to X, but the total says Y&quot;, or &quot;published cells exceed the total&quot;</td><td>Correct the figure; CellGuard needs exact totals</td><td>Yes: rounded tables are not supported</td></tr><tr><td>Missing values</td><td>Empty box</td><td>&quot;is empty; type a number, 0, or S&quot;</td><td>Type <code>0</code> or <code>S</code></td><td>No</td></tr><tr><td>Infeasible constraints</td><td>Figures that no table can satisfy, or false attacker assumptions</td><td>&quot;No table of whole numbers matches…&quot; or &quot;The assumptions cannot all be true…&quot;</td><td>Recheck totals; untick <em>at most k</em> or <em>at least 1</em></td><td>No</td></tr><tr><td>Time limit</td><td>A very large or complex table</td><td>&quot;The time limit was reached&quot;, unverified cells</td><td>Audit a smaller table, or raise <code>CELLGUARD_TIME_BUDGET</code></td><td>Yes</td></tr><tr><td>&quot;The server is busy.&quot;</td><td>Two calculations already running</td><td>Appears at once</td><td>Wait and press Run again</td><td>Yes</td></tr><tr><td>Unexpected disclosure</td><td>Totals combine across several lines</td><td>Open the cell and read the arithmetic</td><td>Follow it by hand; then use Repair</td><td>No: this is the point of the tool</td></tr><tr><td>No repair suggestion button</td><td>No exposed sensitive cell, audit unfinished, or changes not re-audited</td><td>Button greyed out</td><td>Re-audit, or check which cells you marked</td><td>No</td></tr><tr><td>No repair found</td><td>Even hiding everything cannot widen the range, or your rejections block it</td><td>Message under the suggestion area</td><td>Clear rejections, merge categories, or lower the required uncertainty only if policy allows</td><td>Yes</td></tr><tr><td>Export buttons greyed out</td><td>Audit unfinished, or cells changed since</td><td>Note above the buttons</td><td>Re-audit</td><td>No</td></tr><tr><td>Export failed</td><td>Server stopped, busy or out of time</td><td>Message below the buttons</td><td>Check the server and retry</td><td>No</td></tr><tr><td>Invalid proof bundle</td><td>File edited, truncated or from something else</td><td>&quot;Not valid&quot; with cell-by-cell reasons, or &quot;not a readable CellGuard proof bundle&quot;</td><td>Export a fresh bundle</td><td>No</td></tr><tr><td>Backend unavailable</td><td>Server not running or wrong address</td><td>&quot;The CellGuard server could not be reached.&quot;</td><td>Start <code>python -m cellguard</code>; open <code>http://localhost:8000</code></td><td>No</td></tr><tr><td>Blank or odd page</td><td>Frontend not built, or an old cached copy</td><td>Only JSON errors, or a white page</td><td>Run <code>npm run build</code> in <code>frontend/</code>, restart, reload</td><td>No</td></tr><tr><td>Work disappeared</td><td>Page refreshed or Back pressed</td><td>Home screen appears</td><td>Use Remember and Keep the table, or keep your CSV file</td><td>Yes</td></tr><tr><td>Browser problems</td><td>Only Chromium-based browsers are covered by the automated tests</td><td>Layout or control misbehaves</td><td>Use a current Chrome or Edge</td><td>Yes: Firefox, Safari and screen readers are untested</td></tr><tr><td>Large tables</td><td>50×50 is the default maximum (20×20 in demo configuration)</td><td>&quot;This server accepts at most N rows and columns.&quot;</td><td>Split the table, or raise <code>CELLGUARD_MAX_SIDE</code> up to 50</td><td>Yes</td></tr></tbody></table></div>
+<p>On narrow phones the result cells show only the status symbol; the detail panel has the words.</p>
+<p>See <a href="https://github.com/francisglenpereira/CellGuard/blob/main/docs/KNOWN_LIMITATIONS.md">KNOWN_LIMITATIONS.md</a> for the maintained list.</p>
+</main>
+</div>
+</body>
+</html>
