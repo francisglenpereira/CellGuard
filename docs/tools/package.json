@@ -1,0 +1,14 @@
+{
+  "name": "cellguard-docs",
+  "private": true,
+  "type": "module",
+  "description": "Builds the HTML documents and practice-site data. Not part of the application.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "katex": "^0.19.1",
+    "marked": "^18.4.1",
+    "mermaid": "^12.4.1"
+  }
+}
